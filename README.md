@@ -11,6 +11,16 @@
 
 [**Explore the interactive website →**](https://varun-sv.github.io/mrx/) · [Documentation](https://varun-sv.github.io/mrx/guide/)
 
+**Research preview** · [Explore recorded transfers](https://varun-sv.github.io/mrx/lab/) · [Run the document lab locally](research/documents/README.md).
+Open a file or paste text, then ask questions in your own words. Qwen2.5 Base reads once.
+Qwen2.5 Instruct answers from the saved attention keys and values. Watch the transfer,
+inspect attention and check the reader's quotes against the source. Run `npm run documents`
+from a source checkout after setting up the local models.
+
+The [route lab](research/routes/README.md) tests a GPT-2 to Llama transfer on maps.
+The [first experiment](research/latent/README.md) transfers a digit for JSON or XML output.
+All three experiments run separately from the standard MRX modes.
+
 ## Why mrx?
 
 - **Role separation** — Use a powerful reasoning model (e.g. `qwen3:14b`) for planning and a fast executor model (e.g. `gpt-4o-mini`) for output. Stop paying reasoning prices for every token.

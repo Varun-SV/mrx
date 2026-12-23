@@ -21,6 +21,9 @@ Sources are `docs/index.html`, `docs/site.css`, `docs/site.mjs` (page logic, scr
 - **Performance:** 30k particles on desktop, 14k on small or touch screens, and 8k with `?fx=lite`. A frame-time watchdog drops bloom and pixel ratio, then halves the particle count, on slow hardware.
 - **Accessibility:** reduced-motion visitors start with motion paused. Without WebGL, the page shows a static SVG of the split. All content, the playground and the guides work without the 3D scene, and core content works without JavaScript.
 - **Honest simulation:** the playground never calls an LLM or executes a tool. Its static examples distinguish the implemented routing modes.
+- **Neural handoff lab:** the playground links to `guide/handoff.html`, built from [the research guide](../research/routes/README.md). The viewer uses the saved graphs and predictions from `research/routes/results.json`. Its map and mode controls work on a static host. Live inference runs separately with `npm run routes` at the repository root.
+- **Document handoff** at [lab/](https://varun-sv.github.io/mrx/lab/) replays all 40 answers, the associated source profiles, attention and separate evidence readings. Links such as `lab/?case=6` select a specific example. The public page reads only bundled static files. `guide/documents.html` describes how to run [the local document lab](../research/documents/README.md) with your own material.
+- **Rebuilding recordings** uses `python -m research.documents.record` from the repository root with the cached benchmark checkpoints. The browser viewer consumes `research/documents/replay.json` and `research/documents/results.json`. The Pages build checks both against each other without running models. The route data remains separate in `guide/results.json`.
 
 ## Develop and verify
 

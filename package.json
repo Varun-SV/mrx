@@ -16,6 +16,9 @@
   "scripts": {
     "build": "tsc && node -e \"require('node:fs').chmodSync('dist/cli/index.js', 0o755)\"",
     "dev": "tsx src/cli/index.ts",
+    "latent": "python -m research.latent",
+    "routes": "python -m research.routes",
+    "documents": "python -m research.documents",
     "start": "node dist/cli/index.js",
     "test": "npm run test:unit && npm run test:release",
     "test:unit": "node --experimental-vm-modules node_modules/.bin/jest",

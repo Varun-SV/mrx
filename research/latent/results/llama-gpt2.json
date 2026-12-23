@@ -1,0 +1,210 @@
+{
+  "reasoner": {
+    "model": "unsloth/llama-3.2-1b-instruct-unsloth-bnb-4bit",
+    "revision": "8eb7999dc1d92775e7b5f75754a29c3fbdb32723",
+    "width": 2048,
+    "dtype": "torch.bfloat16"
+  },
+  "executor": {
+    "model": "gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "width": 768,
+    "dtype": "torch.bfloat16"
+  },
+  "device": "NVIDIA GeForce RTX 3060",
+  "versions": {
+    "torch": "2.10.0+cu130",
+    "transformers": "5.17.0",
+    "accelerate": "1.12.0"
+  },
+  "layer": -2,
+  "control_layer": 8,
+  "seed": 7301,
+  "calibration_prompts": 108,
+  "tuned_writer": false,
+  "scores": {
+    "2_operations": {
+      "n": 100,
+      "raw_correct": {
+        "A_whole": 56,
+        "B_whole": 9,
+        "A_steps": 100
+      },
+      "methods": {
+        "latent": {
+          "json_correct": 97,
+          "xml_correct": 94,
+          "both_correct": 93,
+          "both_valid": 100,
+          "disagreements": 7
+        },
+        "swapped": {
+          "json_correct": 10,
+          "xml_correct": 10,
+          "both_correct": 8,
+          "both_valid": 100,
+          "disagreements": 7
+        },
+        "constant": {
+          "json_correct": 10,
+          "xml_correct": 10,
+          "both_correct": 10,
+          "both_valid": 100,
+          "disagreements": 0
+        },
+        "middle_layer": {
+          "json_correct": 9,
+          "xml_correct": 13,
+          "both_correct": 6,
+          "both_valid": 100,
+          "disagreements": 37
+        },
+        "text": {
+          "json_correct": 100,
+          "xml_correct": 100,
+          "both_correct": 100,
+          "both_valid": 100,
+          "disagreements": 0
+        },
+        "whole": {
+          "json_correct": 53,
+          "xml_correct": 43,
+          "both_correct": 39,
+          "both_valid": 100,
+          "disagreements": 30
+        },
+        "swapped_carry": {
+          "json_correct": 15,
+          "xml_correct": 16,
+          "both_correct": 12,
+          "both_valid": 100,
+          "disagreements": 16
+        }
+      },
+      "same_gold_after_swap": 10
+    },
+    "3_operations": {
+      "n": 100,
+      "raw_correct": {
+        "A_whole": 38,
+        "B_whole": 9,
+        "A_steps": 100
+      },
+      "methods": {
+        "latent": {
+          "json_correct": 98,
+          "xml_correct": 92,
+          "both_correct": 92,
+          "both_valid": 100,
+          "disagreements": 8
+        },
+        "swapped": {
+          "json_correct": 6,
+          "xml_correct": 6,
+          "both_correct": 6,
+          "both_valid": 100,
+          "disagreements": 8
+        },
+        "constant": {
+          "json_correct": 10,
+          "xml_correct": 10,
+          "both_correct": 10,
+          "both_valid": 100,
+          "disagreements": 0
+        },
+        "middle_layer": {
+          "json_correct": 11,
+          "xml_correct": 10,
+          "both_correct": 6,
+          "both_valid": 100,
+          "disagreements": 34
+        },
+        "text": {
+          "json_correct": 100,
+          "xml_correct": 100,
+          "both_correct": 100,
+          "both_valid": 100,
+          "disagreements": 0
+        },
+        "whole": {
+          "json_correct": 17,
+          "xml_correct": 16,
+          "both_correct": 13,
+          "both_valid": 100,
+          "disagreements": 29
+        },
+        "swapped_carry": {
+          "json_correct": 24,
+          "xml_correct": 21,
+          "both_correct": 20,
+          "both_valid": 100,
+          "disagreements": 17
+        }
+      },
+      "same_gold_after_swap": 8
+    },
+    "questions": {
+      "n": 20,
+      "raw_correct": {
+        "A_whole": 16,
+        "B_whole": 0,
+        "A_steps": 16
+      },
+      "methods": {
+        "latent": {
+          "json_correct": 7,
+          "xml_correct": 6,
+          "both_correct": 5,
+          "both_valid": 20,
+          "disagreements": 7
+        },
+        "swapped": {
+          "json_correct": 1,
+          "xml_correct": 3,
+          "both_correct": 1,
+          "both_valid": 20,
+          "disagreements": 7
+        },
+        "constant": {
+          "json_correct": 2,
+          "xml_correct": 2,
+          "both_correct": 2,
+          "both_valid": 20,
+          "disagreements": 0
+        },
+        "middle_layer": {
+          "json_correct": 2,
+          "xml_correct": 3,
+          "both_correct": 1,
+          "both_valid": 20,
+          "disagreements": 16
+        },
+        "text": {
+          "json_correct": 16,
+          "xml_correct": 16,
+          "both_correct": 16,
+          "both_valid": 19,
+          "disagreements": 0
+        }
+      },
+      "same_gold_after_swap": 2
+    }
+  },
+  "warm_two_op_json": {
+    "latent": {
+      "n": 30,
+      "median_ms": 488.2,
+      "p95_ms": 767.5
+    },
+    "text": {
+      "n": 30,
+      "median_ms": 493.7,
+      "p95_ms": 769.6
+    },
+    "latent_first_token": {
+      "n": 30,
+      "median_ms": 329.3,
+      "p95_ms": 560.1
+    }
+  }
+}

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>Neural handoff · MRX Lab</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/lab.css">
+  <script src="/lab.js" type="module"></script>
+</head>
+<body>
+<div hidden id="sprites"><svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="glyph-play" viewBox="0 0 24 24">
+  <polygon points="6 3 20 12 6 21 6 3" />
+</symbol>
+<symbol id="glyph-pause" viewBox="0 0 24 24">
+  <rect x="14" y="4" width="4" height="16" rx="1" />
+  <rect x="6" y="4" width="4" height="16" rx="1" />
+</symbol>
+<symbol id="glyph-shuffle" viewBox="0 0 24 24">
+  <path d="m18 14 4 4-4 4" />
+  <path d="m18 2 4 4-4 4" />
+  <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
+  <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
+  <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
+</symbol>
+<symbol id="glyph-arrow-right" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</symbol>
+<symbol id="glyph-arrow-up-right" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol>
+<symbol id="glyph-rotate-ccw" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</symbol>
+<symbol id="glyph-chevron-down" viewBox="0 0 24 24">
+  <path d="m6 9 6 6 6-6" />
+</symbol>
+<symbol id="glyph-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol>
+<symbol id="glyph-circle-help" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+  <path d="M12 17h.01" />
+</symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24">
+  <path d="M20 6 9 17l-5-5" />
+</symbol>
+<symbol id="glyph-settings-2" viewBox="0 0 24 24">
+  <path d="M20 7h-9" />
+  <path d="M14 17H5" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</symbol>
+<symbol id="glyph-activity" viewBox="0 0 24 24">
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</symbol>
+<symbol id="glyph-cpu" viewBox="0 0 24 24">
+  <rect width="16" height="16" x="4" y="4" rx="2" />
+  <rect width="6" height="6" x="9" y="9" rx="1" />
+  <path d="M15 2v2" />
+  <path d="M15 20v2" />
+  <path d="M2 15h2" />
+  <path d="M2 9h2" />
+  <path d="M20 15h2" />
+  <path d="M20 9h2" />
+  <path d="M9 2v2" />
+  <path d="M9 20v2" />
+</symbol>
+<symbol id="glyph-route" viewBox="0 0 24 24">
+  <circle cx="6" cy="19" r="3" />
+  <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+  <circle cx="18" cy="5" r="3" />
+</symbol>
+<symbol id="glyph-send-horizontal" viewBox="0 0 24 24">
+  <path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z" />
+  <path d="M6 12h16" />
+</symbol>
+<symbol id="glyph-pencil" viewBox="0 0 24 24">
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" />
+</symbol>
+<symbol id="glyph-network" viewBox="0 0 24 24">
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</symbol>
+<symbol id="glyph-database" viewBox="0 0 24 24">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" />
+</symbol>
+<symbol id="glyph-chart-no-axes-column" viewBox="0 0 24 24">
+  <line x1="18" x2="18" y1="20" y2="10" />
+  <line x1="12" x2="12" y1="20" y2="4" />
+  <line x1="6" x2="6" y1="20" y2="14" />
+</symbol>
+</svg>
+</div>
+<header>
+  <div class="shell bar">
+    <a href="/" class="brand" aria-label="MRX home"><img src="/mark.svg" alt="">mrx<span>.</span></a>
+    <nav aria-label="Experiment">
+      <span aria-current="page" class="tab selected"><svg><use href="#glyph-activity"/></svg> Live lab</span>
+      <button class="tab" id="results">Results</button>
+      <button class="tab" id="method">How it works</button>
+    </nav>
+    <div class="device"><span class="light"></span><span id="device">Connecting</span></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="intro">
+    <div>
+      <div class="title"><h1>Neural handoff</h1><span class="tag">Phase 02</span></div>
+      <p>GPT-2 reads the map once. Llama answers new questions from the saved state.</p>
+    </div>
+    <div class="actions">
+      <button id="reset" title="Clear this session" aria-label="Clear this session" class="button icon"><svg><use href="#glyph-rotate-ccw"/></svg></button>
+      <button id="run" class="button primary" disabled><svg><use href="#glyph-play"/></svg>Run demo</button>
+    </div>
+  </div>
+  <section class="stage card" id="stage" aria-label="Model activity">
+    <div class="space">
+      <canvas id="field" aria-label="Model A and Model B activity. The central heatmap shows 64 channel groups for each of the six transferred states."></canvas>
+      <div class="stage-top">
+        <div class="label cyan"><i></i>Model A <span> / Source</span></div>
+        <div class="label amber" id="packetLabel">Waiting for map</div>
+        <div class="label green"><i></i>Model B <span> / Reader</span></div>
+      </div>
+      <div class="stage-bottom">
+        <div><strong>GPT-2</strong><small>Layer 9 · 768 dimensions</small></div>
+        <button class="packet" id="packet" title="Inspect the transfer"><strong id="packetSize">No state yet</strong><small id="packetId">Transfer a map</small></button>
+        <div><strong>Llama 3.2 <em>1B</em></strong><small>16 layers · 4-bit</small></div>
+      </div>
+    </div>
+    <div class="telemetry">
+      <div role="status" id="status"><span class="light"></span><span id="statusText">Connecting to models</span></div>
+      <div class="timings"><span>Encode <b id="tA">—</b></span><span>Project <b id="tP">—</b></span><span>Answer <b id="tB">—</b></span></div>
+      <button class="flat" id="pauseBtn" aria-label="Pause motion" title="Pause motion"><svg><use href="#glyph-pause"/></svg></button>
+    </div>
+  </section>
+  <div id="notice" role="alert" hidden></div>
+  <div class="work">
+    <section class="card mapCard">
+      <div class="cardHead"><h2><span class="badge">A</span>Route map</h2>
+        <div class="actions">
+          <button class="subtle" id="edit"><svg><use href="#glyph-pencil"/></svg>Edit</button>
+          <button class="subtle" id="shuffle"><svg><use href="#glyph-shuffle"/></svg>Shuffle</button>
+        </div>
+      </div>
+      <div class="mapMain">
+        <canvas id="graph" aria-label="Directed route map"></canvas>
+        <div class="mapSide">
+          <span class="label" id="mapStatus">6 connections</span>
+          <ol id="facts" aria-label="Map sent to the source"></ol>
+        </div>
+      </div>
+      <div class="foot"><button class="button transfer" id="transfer" disabled>Transfer map<svg><use href="#glyph-arrow-right"/></svg></button>
+      <span id="sourceCalls" class="count">0 transfers</span></div>
+    </section>
+    <section class="card askCard">
+      <div class="cardHead"><h2><span class="badge green">B</span>Ask the reader</h2>
+        <div class="tabs"><button id="guided" aria-pressed="true">Steps</button><button id="generate" aria-pressed="false">Generate</button><button id="free" aria-pressed="false">Free text</button></div>
+      </div>
+      <form id="ask">
+        <div id="routeForm">
+          <label>Start at <span class="dropdown"><select id="start" aria-label="Starting station"></select><svg><use href="#glyph-chevron-down"/></svg></span></label>
+          <label>Travel <span class="dropdown"><select id="hops" aria-label="Number of hops"></select><svg><use href="#glyph-chevron-down"/></svg></span></label>
+        </div>
+        <input id="question" type="text" aria-label="Question for Llama" maxlength="200" placeholder="What is the next stop after A?" hidden>
+        <button id="send" type="submit" class="button answerBtn" disabled>Ask <svg><use href="#glyph-send-horizontal"/></svg></button>
+      </form>
+      <div class="output" aria-live="polite">
+        <div id="answerHead"><span class="label" id="answerTitle">Reader output</span><span id="check"></span></div>
+        <div id="trail"></div>
+        <div id="answer">Transfer a map to unlock questions.</div>
+      </div>
+      <div class="foot">
+        <span class="count" id="queryCount">0 questions</span>
+        <div class="actions">
+          <button class="subtle" id="compare" disabled>Swap test<svg><use href="#glyph-shuffle"/></svg></button>
+          <button class="subtle" id="history">Session log<svg><use href="#glyph-arrow-up-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><span>MRX / Local research</span><span id="modeHint">Steps uses one Llama prediction per hop.</span></footer>
+</main>
+<dialog id="details" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button class="flat" id="close" aria-label="Close"><svg><use href="#glyph-x"/></svg></button></div>
+  <div id="body"></div>
+</dialog>
+</body>
+</html>

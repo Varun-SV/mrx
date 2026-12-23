@@ -1,0 +1,2425 @@
+{
+  "seed": 84913,
+  "maps": 48,
+  "graphs": [
+    {
+      "D": "A",
+      "F": "C",
+      "E": "F",
+      "A": "E",
+      "C": "B",
+      "B": "D"
+    },
+    {
+      "D": "B",
+      "E": "A",
+      "B": "E",
+      "F": "C",
+      "A": "F",
+      "C": "D"
+    },
+    {
+      "A": "F",
+      "D": "C",
+      "F": "D",
+      "E": "A",
+      "B": "E",
+      "C": "B"
+    },
+    {
+      "B": "C",
+      "D": "E",
+      "F": "D",
+      "C": "A",
+      "A": "F",
+      "E": "B"
+    },
+    {
+      "D": "F",
+      "A": "E",
+      "C": "D",
+      "B": "C",
+      "F": "A",
+      "E": "B"
+    },
+    {
+      "B": "A",
+      "A": "F",
+      "F": "D",
+      "D": "C",
+      "C": "E",
+      "E": "B"
+    },
+    {
+      "A": "D",
+      "F": "C",
+      "D": "F",
+      "E": "B",
+      "B": "A",
+      "C": "E"
+    },
+    {
+      "E": "F",
+      "B": "E",
+      "A": "C",
+      "C": "B",
+      "F": "D",
+      "D": "A"
+    },
+    {
+      "E": "B",
+      "F": "A",
+      "C": "F",
+      "D": "C",
+      "B": "D",
+      "A": "E"
+    },
+    {
+      "C": "E",
+      "D": "C",
+      "A": "D",
+      "E": "F",
+      "F": "B",
+      "B": "A"
+    },
+    {
+      "D": "A",
+      "B": "F",
+      "F": "D",
+      "C": "B",
+      "A": "E",
+      "E": "C"
+    },
+    {
+      "C": "D",
+      "D": "F",
+      "E": "A",
+      "B": "E",
+      "F": "B",
+      "A": "C"
+    },
+    {
+      "B": "F",
+      "F": "C",
+      "A": "D",
+      "D": "B",
+      "C": "E",
+      "E": "A"
+    },
+    {
+      "B": "C",
+      "A": "F",
+      "F": "D",
+      "C": "E",
+      "D": "B",
+      "E": "A"
+    },
+    {
+      "C": "A",
+      "D": "C",
+      "A": "F",
+      "B": "E",
+      "F": "B",
+      "E": "D"
+    },
+    {
+      "E": "F",
+      "A": "C",
+      "C": "D",
+      "B": "A",
+      "D": "E",
+      "F": "B"
+    },
+    {
+      "E": "A",
+      "D": "E",
+      "A": "B",
+      "B": "F",
+      "C": "D",
+      "F": "C"
+    },
+    {
+      "A": "B",
+      "B": "E",
+      "E": "F",
+      "C": "D",
+      "D": "A",
+      "F": "C"
+    },
+    {
+      "E": "C",
+      "C": "D",
+      "B": "E",
+      "D": "A",
+      "A": "F",
+      "F": "B"
+    },
+    {
+      "C": "F",
+      "D": "A",
+      "B": "E",
+      "F": "B",
+      "A": "C",
+      "E": "D"
+    },
+    {
+      "F": "C",
+      "A": "E",
+      "D": "B",
+      "B": "F",
+      "C": "A",
+      "E": "D"
+    },
+    {
+      "E": "C",
+      "C": "B",
+      "D": "A",
+      "A": "F",
+      "B": "D",
+      "F": "E"
+    },
+    {
+      "E": "A",
+      "A": "B",
+      "B": "F",
+      "D": "C",
+      "F": "D",
+      "C": "E"
+    },
+    {
+      "D": "E",
+      "A": "B",
+      "C": "F",
+      "F": "A",
+      "E": "C",
+      "B": "D"
+    },
+    {
+      "B": "F",
+      "D": "E",
+      "F": "A",
+      "A": "D",
+      "C": "B",
+      "E": "C"
+    },
+    {
+      "C": "D",
+      "E": "F",
+      "B": "C",
+      "A": "E",
+      "F": "B",
+      "D": "A"
+    },
+    {
+      "E": "A",
+      "F": "C",
+      "A": "F",
+      "C": "B",
+      "D": "E",
+      "B": "D"
+    },
+    {
+      "D": "A",
+      "A": "F",
+      "E": "B",
+      "F": "C",
+      "C": "E",
+      "B": "D"
+    },
+    {
+      "E": "D",
+      "D": "B",
+      "B": "C",
+      "F": "A",
+      "A": "E",
+      "C": "F"
+    },
+    {
+      "B": "F",
+      "E": "D",
+      "D": "B",
+      "C": "E",
+      "A": "C",
+      "F": "A"
+    },
+    {
+      "F": "D",
+      "B": "E",
+      "C": "F",
+      "D": "B",
+      "E": "A",
+      "A": "C"
+    },
+    {
+      "A": "B",
+      "C": "E",
+      "E": "F",
+      "B": "C",
+      "D": "A",
+      "F": "D"
+    },
+    {
+      "B": "D",
+      "C": "E",
+      "A": "C",
+      "D": "F",
+      "E": "B",
+      "F": "A"
+    },
+    {
+      "C": "B",
+      "A": "C",
+      "D": "F",
+      "E": "D",
+      "F": "A",
+      "B": "E"
+    },
+    {
+      "D": "E",
+      "F": "C",
+      "A": "D",
+      "E": "B",
+      "C": "A",
+      "B": "F"
+    },
+    {
+      "C": "B",
+      "F": "E",
+      "B": "F",
+      "D": "A",
+      "A": "C",
+      "E": "D"
+    },
+    {
+      "E": "C",
+      "A": "F",
+      "F": "B",
+      "C": "A",
+      "B": "D",
+      "D": "E"
+    },
+    {
+      "F": "C",
+      "D": "E",
+      "A": "F",
+      "E": "B",
+      "C": "D",
+      "B": "A"
+    },
+    {
+      "F": "C",
+      "E": "F",
+      "C": "A",
+      "B": "D",
+      "D": "E",
+      "A": "B"
+    },
+    {
+      "F": "B",
+      "E": "F",
+      "B": "D",
+      "D": "A",
+      "A": "C",
+      "C": "E"
+    },
+    {
+      "E": "D",
+      "C": "A",
+      "A": "E",
+      "B": "C",
+      "F": "B",
+      "D": "F"
+    },
+    {
+      "A": "D",
+      "E": "F",
+      "B": "E",
+      "C": "A",
+      "F": "C",
+      "D": "B"
+    },
+    {
+      "C": "E",
+      "D": "F",
+      "B": "C",
+      "A": "B",
+      "F": "A",
+      "E": "D"
+    },
+    {
+      "E": "B",
+      "D": "E",
+      "B": "F",
+      "F": "A",
+      "C": "D",
+      "A": "C"
+    },
+    {
+      "A": "F",
+      "D": "A",
+      "F": "E",
+      "B": "C",
+      "C": "D",
+      "E": "B"
+    },
+    {
+      "D": "B",
+      "E": "C",
+      "B": "A",
+      "F": "D",
+      "A": "E",
+      "C": "F"
+    },
+    {
+      "F": "E",
+      "D": "B",
+      "B": "F",
+      "A": "D",
+      "C": "A",
+      "E": "C"
+    },
+    {
+      "F": "E",
+      "E": "D",
+      "C": "A",
+      "D": "C",
+      "A": "B",
+      "B": "F"
+    }
+  ],
+  "queries": 96,
+  "packet_bytes": 9216,
+  "scores": {
+    "neural": {
+      "endpoints": [
+        96,
+        94,
+        94
+      ],
+      "full_paths": 94,
+      "both_starts": 46
+    },
+    "swapped": {
+      "endpoints": [
+        14,
+        14,
+        18
+      ],
+      "full_paths": 2,
+      "both_starts": 0
+    },
+    "constant": {
+      "endpoints": [
+        26,
+        11,
+        16
+      ],
+      "full_paths": 0,
+      "both_starts": 0
+    },
+    "text": {
+      "endpoints": [
+        96,
+        95,
+        95
+      ],
+      "full_paths": 95,
+      "both_starts": 47
+    },
+    "new_wording": {
+      "endpoints": [
+        25,
+        11,
+        19
+      ],
+      "full_paths": 0,
+      "both_starts": 0
+    },
+    "generate": {
+      "endpoints": [
+        83,
+        72,
+        57
+      ],
+      "full_paths": 52,
+      "both_starts": 14
+    },
+    "generate_swapped": {
+      "endpoints": [
+        18,
+        17,
+        15
+      ],
+      "full_paths": 2,
+      "both_starts": 0
+    },
+    "generate_text": {
+      "endpoints": [
+        85,
+        77,
+        60
+      ],
+      "full_paths": 56,
+      "both_starts": 17
+    },
+    "direct": {
+      "endpoints": [
+        46,
+        3,
+        1
+      ],
+      "full_paths": 0,
+      "both_starts": 0
+    }
+  },
+  "donor_matches": 92,
+  "generate_donor_matches": 52,
+  "records": [
+    {
+      "map": 0,
+      "start": "F",
+      "target": "CBD",
+      "donor": "DAC",
+      "neural": "CBD",
+      "swapped": "DAC",
+      "constant": "CBA",
+      "text": "CBD",
+      "new_wording": "EDC",
+      "generate": "CBD",
+      "generate_swapped": "DA?",
+      "generate_text": "CBD",
+      "direct": "CFF",
+      "completions": {
+        "generate": " C -> B -> D",
+        "generate_swapped": " D -> A",
+        "generate_text": " C -> B -> D"
+      }
+    },
+    {
+      "map": 0,
+      "start": "C",
+      "target": "BDA",
+      "donor": "BEF",
+      "neural": "BDA",
+      "swapped": "BEF",
+      "constant": "BAB",
+      "text": "BDA",
+      "new_wording": "BAB",
+      "generate": "BDE",
+      "generate_swapped": "BFD",
+      "generate_text": "BD?",
+      "direct": "DCC",
+      "completions": {
+        "generate": " B -> D -> E",
+        "generate_swapped": " B -> F -> D",
+        "generate_text": " B -> D "
+      }
+    },
+    {
+      "map": 1,
+      "start": "A",
+      "target": "FCD",
+      "donor": "EFC",
+      "neural": "FCD",
+      "swapped": "BDA",
+      "constant": "BAB",
+      "text": "FCD",
+      "new_wording": "BCB",
+      "generate": "BEF",
+      "generate_swapped": "FCB",
+      "generate_text": "FCD",
+      "direct": "BBB",
+      "completions": {
+        "generate": " B -> E -> F",
+        "generate_swapped": " F -> C -> B",
+        "generate_text": " F -> C -> D"
+      }
+    },
+    {
+      "map": 1,
+      "start": "D",
+      "target": "BEA",
+      "donor": "AEF",
+      "neural": "BEA",
+      "swapped": "ABD",
+      "constant": "FCB",
+      "text": "BEA",
+      "new_wording": "BCB",
+      "generate": "BEF",
+      "generate_swapped": "BCA",
+      "generate_text": "BEA",
+      "direct": "EDE",
+      "completions": {
+        "generate": " B -> E -> F",
+        "generate_swapped": " B -> C -> A",
+        "generate_text": " B -> E -> A"
+      }
+    },
+    {
+      "map": 2,
+      "start": "C",
+      "target": "BEA",
+      "donor": "DBE",
+      "neural": "BEA",
+      "swapped": "DBE",
+      "constant": "BAB",
+      "text": "BEA",
+      "new_wording": "ABA",
+      "generate": "BEA",
+      "generate_swapped": "DEF",
+      "generate_text": "BEA",
+      "direct": "DCC",
+      "completions": {
+        "generate": " B -> E -> A",
+        "generate_swapped": " D -> E -> F",
+        "generate_text": " B -> E -> A"
+      }
+    },
+    {
+      "map": 2,
+      "start": "B",
+      "target": "EAF",
+      "donor": "EAF",
+      "neural": "EAF",
+      "swapped": "EAF",
+      "constant": "ABA",
+      "text": "EAF",
+      "new_wording": "ABA",
+      "generate": "EAD",
+      "generate_swapped": "EAF",
+      "generate_text": "EAF",
+      "direct": "EBB",
+      "completions": {
+        "generate": " E -> A -> D",
+        "generate_swapped": " E -> A -> F",
+        "generate_text": " E -> A -> F"
+      }
+    },
+    {
+      "map": 3,
+      "start": "B",
+      "target": "CAF",
+      "donor": "EAF",
+      "neural": "CAF",
+      "swapped": "EAF",
+      "constant": "ABA",
+      "text": "CAF",
+      "new_wording": "CBC",
+      "generate": "CAF",
+      "generate_swapped": "EAD",
+      "generate_text": "CAF",
+      "direct": "CBB",
+      "completions": {
+        "generate": " C -> A -> F",
+        "generate_swapped": " E -> A -> D",
+        "generate_text": " C -> A -> F"
+      }
+    },
+    {
+      "map": 3,
+      "start": "C",
+      "target": "AFD",
+      "donor": "BEA",
+      "neural": "AFD",
+      "swapped": "BEA",
+      "constant": "BAB",
+      "text": "AFD",
+      "new_wording": "BCB",
+      "generate": "AFD",
+      "generate_swapped": "BEA",
+      "generate_text": "AFD",
+      "direct": "DCC",
+      "completions": {
+        "generate": " A -> F -> D",
+        "generate_swapped": " B -> E -> A",
+        "generate_text": " A -> F -> D"
+      }
+    },
+    {
+      "map": 4,
+      "start": "D",
+      "target": "FAE",
+      "donor": "EBC",
+      "neural": "FAE",
+      "swapped": "EBC",
+      "constant": "FCB",
+      "text": "FAE",
+      "new_wording": "BAB",
+      "generate": "FAE",
+      "generate_swapped": "FEB",
+      "generate_text": "FAB",
+      "direct": "FFE",
+      "completions": {
+        "generate": " F -> A -> E",
+        "generate_swapped": " F -> E -> B",
+        "generate_text": " F -> A -> B"
+      }
+    },
+    {
+      "map": 4,
+      "start": "E",
+      "target": "BCD",
+      "donor": "BCA",
+      "neural": "BCD",
+      "swapped": "BCA",
+      "constant": "FCB",
+      "text": "BCD",
+      "new_wording": "BAB",
+      "generate": "BCD",
+      "generate_swapped": "BAF",
+      "generate_text": "BCD",
+      "direct": "FFF",
+      "completions": {
+        "generate": " B -> C -> D",
+        "generate_swapped": " B -> A -> F",
+        "generate_text": " B -> C -> D"
+      }
+    },
+    {
+      "map": 5,
+      "start": "C",
+      "target": "EBA",
+      "donor": "DFA",
+      "neural": "EBA",
+      "swapped": "DFA",
+      "constant": "BAB",
+      "text": "EBA",
+      "new_wording": "BAB",
+      "generate": "EBD",
+      "generate_swapped": "DFA",
+      "generate_text": "EBD",
+      "direct": "EEE",
+      "completions": {
+        "generate": " E -> B -> D",
+        "generate_swapped": " D -> F -> A",
+        "generate_text": " E -> B -> D"
+      }
+    },
+    {
+      "map": 5,
+      "start": "F",
+      "target": "DCE",
+      "donor": "AEB",
+      "neural": "DCE",
+      "swapped": "AEB",
+      "constant": "CBA",
+      "text": "DCE",
+      "new_wording": "ABA",
+      "generate": "DCE",
+      "generate_swapped": "AEB",
+      "generate_text": "AFD",
+      "direct": "DFF",
+      "completions": {
+        "generate": " D -> C -> E",
+        "generate_swapped": " A -> E -> B",
+        "generate_text": " A -> F -> D"
+      }
+    },
+    {
+      "map": 6,
+      "start": "D",
+      "target": "FCE",
+      "donor": "CEB",
+      "neural": "FCE",
+      "swapped": "CEB",
+      "constant": "FCB",
+      "text": "FCE",
+      "new_wording": "CBC",
+      "generate": "FCE",
+      "generate_swapped": "CEB",
+      "generate_text": "FCE",
+      "direct": "EDD",
+      "completions": {
+        "generate": " F -> C -> E",
+        "generate_swapped": " C -> E -> B",
+        "generate_text": " F -> C -> E"
+      }
+    },
+    {
+      "map": 6,
+      "start": "F",
+      "target": "CEB",
+      "donor": "DCE",
+      "neural": "CEB",
+      "swapped": "DCE",
+      "constant": "CBA",
+      "text": "CEB",
+      "new_wording": "BCB",
+      "generate": "CEB",
+      "generate_swapped": "DCE",
+      "generate_text": "CEB",
+      "direct": "CFF",
+      "completions": {
+        "generate": " C -> E -> B",
+        "generate_swapped": " D -> C -> E",
+        "generate_text": " C -> E -> B"
+      }
+    },
+    {
+      "map": 7,
+      "start": "C",
+      "target": "BEF",
+      "donor": "EBA",
+      "neural": "BEF",
+      "swapped": "EBA",
+      "constant": "BAB",
+      "text": "BEF",
+      "new_wording": "BCB",
+      "generate": "BFD",
+      "generate_swapped": "EBA",
+      "generate_text": "BFD",
+      "direct": "DCC",
+      "completions": {
+        "generate": " B -> F -> D",
+        "generate_swapped": " E -> B -> A",
+        "generate_text": " B -> F -> D"
+      }
+    },
+    {
+      "map": 7,
+      "start": "E",
+      "target": "FDA",
+      "donor": "BAD",
+      "neural": "FDA",
+      "swapped": "BAD",
+      "constant": "FCB",
+      "text": "FDA",
+      "new_wording": "FBC",
+      "generate": "FDA",
+      "generate_swapped": "BAD",
+      "generate_text": "FDA",
+      "direct": "FFF",
+      "completions": {
+        "generate": " F -> D -> A",
+        "generate_swapped": " B -> A -> D",
+        "generate_text": " F -> D -> A"
+      }
+    },
+    {
+      "map": 8,
+      "start": "A",
+      "target": "EBD",
+      "donor": "CDE",
+      "neural": "EBD",
+      "swapped": "CDE",
+      "constant": "BAB",
+      "text": "EBD",
+      "new_wording": "BAB",
+      "generate": "BDE",
+      "generate_swapped": "CDE",
+      "generate_text": "BDC",
+      "direct": "BBA",
+      "completions": {
+        "generate": " B -> D -> E",
+        "generate_swapped": " C -> D -> E",
+        "generate_text": " B -> D -> C"
+      }
+    },
+    {
+      "map": 8,
+      "start": "F",
+      "target": "AEB",
+      "donor": "BAC",
+      "neural": "AEB",
+      "swapped": "BAC",
+      "constant": "EBA",
+      "text": "AEB",
+      "new_wording": "BAB",
+      "generate": "CFA",
+      "generate_swapped": "BAC",
+      "generate_text": "AED",
+      "direct": "EFF",
+      "completions": {
+        "generate": " C -> F -> A",
+        "generate_swapped": " B -> A -> C",
+        "generate_text": " A -> E -> D"
+      }
+    },
+    {
+      "map": 9,
+      "start": "B",
+      "target": "ADC",
+      "donor": "DCF",
+      "neural": "ADC",
+      "swapped": "DCF",
+      "constant": "ABA",
+      "text": "ADC",
+      "new_wording": "CBC",
+      "generate": "ADC",
+      "generate_swapped": "DCF",
+      "generate_text": "FAD",
+      "direct": "ABB",
+      "completions": {
+        "generate": " A -> D -> C",
+        "generate_swapped": " D -> C -> F",
+        "generate_text": " F -> A -> D"
+      }
+    },
+    {
+      "map": 9,
+      "start": "E",
+      "target": "FBA",
+      "donor": "BDC",
+      "neural": "FBA",
+      "swapped": "BDC",
+      "constant": "BAB",
+      "text": "FBA",
+      "new_wording": "F??",
+      "generate": "FBA",
+      "generate_swapped": "FAD",
+      "generate_text": "FBA",
+      "direct": "FEE",
+      "completions": {
+        "generate": " F -> B -> A",
+        "generate_swapped": " F -> A -> D",
+        "generate_text": " F -> B -> A"
+      }
+    },
+    {
+      "map": 10,
+      "start": "D",
+      "target": "AEC",
+      "donor": "CEF",
+      "neural": "ABF",
+      "swapped": "CEF",
+      "constant": "BAB",
+      "text": "ABF",
+      "new_wording": "CBC",
+      "generate": "AFD",
+      "generate_swapped": "CEF",
+      "generate_text": "AFE",
+      "direct": "EEE",
+      "completions": {
+        "generate": " A -> F -> D",
+        "generate_swapped": " C -> E -> F",
+        "generate_text": " A -> F -> E"
+      }
+    },
+    {
+      "map": 10,
+      "start": "C",
+      "target": "BFD",
+      "donor": "EFB",
+      "neural": "BFD",
+      "swapped": "EFB",
+      "constant": "BAB",
+      "text": "BFD",
+      "new_wording": "BCB",
+      "generate": "BFD",
+      "generate_swapped": "DAB",
+      "generate_text": "BFD",
+      "direct": "DCC",
+      "completions": {
+        "generate": " B -> F -> D",
+        "generate_swapped": " D -> A -> B",
+        "generate_text": " B -> F -> D"
+      }
+    },
+    {
+      "map": 11,
+      "start": "F",
+      "target": "BEA",
+      "donor": "DAE",
+      "neural": "BEA",
+      "swapped": "DAB",
+      "constant": "EBA",
+      "text": "BEA",
+      "new_wording": "ACB",
+      "generate": "BEA",
+      "generate_swapped": "DAE",
+      "generate_text": "BEA",
+      "direct": "BFF",
+      "completions": {
+        "generate": " B -> E -> A",
+        "generate_swapped": " D -> A -> E",
+        "generate_text": " B -> E -> A"
+      }
+    },
+    {
+      "map": 11,
+      "start": "E",
+      "target": "ACD",
+      "donor": "CBF",
+      "neural": "ACD",
+      "swapped": "CBF",
+      "constant": "BAB",
+      "text": "ACD",
+      "new_wording": "ACB",
+      "generate": "ACB",
+      "generate_swapped": "CBF",
+      "generate_text": "ACB",
+      "direct": "FEE",
+      "completions": {
+        "generate": " A -> C -> B",
+        "generate_swapped": " C -> B -> F",
+        "generate_text": " A -> C -> B"
+      }
+    },
+    {
+      "map": 12,
+      "start": "E",
+      "target": "ADB",
+      "donor": "ACD",
+      "neural": "ADB",
+      "swapped": "ACD",
+      "constant": "BAB",
+      "text": "ADB",
+      "new_wording": "ABA",
+      "generate": "ADB",
+      "generate_swapped": "ACB",
+      "generate_text": "CAD",
+      "direct": "CEE",
+      "completions": {
+        "generate": " A -> D -> B",
+        "generate_swapped": " A -> C -> B",
+        "generate_text": " C -> A -> D"
+      }
+    },
+    {
+      "map": 12,
+      "start": "C",
+      "target": "EAD",
+      "donor": "DFB",
+      "neural": "EAD",
+      "swapped": "DFB",
+      "constant": "BAB",
+      "text": "EAD",
+      "new_wording": "BAB",
+      "generate": "FAD",
+      "generate_swapped": "DFB",
+      "generate_text": "EA?",
+      "direct": "DCC",
+      "completions": {
+        "generate": " F -> A -> D",
+        "generate_swapped": " D -> F -> B",
+        "generate_text": " E -> A"
+      }
+    },
+    {
+      "map": 13,
+      "start": "A",
+      "target": "FDB",
+      "donor": "DBF",
+      "neural": "FDB",
+      "swapped": "DBF",
+      "constant": "BAB",
+      "text": "FDB",
+      "new_wording": "BCB",
+      "generate": "FDB",
+      "generate_swapped": "DBF",
+      "generate_text": "FDB",
+      "direct": "BBA",
+      "completions": {
+        "generate": " F -> D -> B",
+        "generate_swapped": " D -> B -> F",
+        "generate_text": " F -> D -> B"
+      }
+    },
+    {
+      "map": 13,
+      "start": "E",
+      "target": "AFD",
+      "donor": "ADB",
+      "neural": "AFD",
+      "swapped": "ADB",
+      "constant": "BAB",
+      "text": "AFD",
+      "new_wording": "BCB",
+      "generate": "AFD",
+      "generate_swapped": "ADB",
+      "generate_text": "AFD",
+      "direct": "DEE",
+      "completions": {
+        "generate": " A -> F -> D",
+        "generate_swapped": " A -> D -> B",
+        "generate_text": " A -> F -> D"
+      }
+    },
+    {
+      "map": 14,
+      "start": "B",
+      "target": "EDC",
+      "donor": "CEA",
+      "neural": "EDC",
+      "swapped": "CEA",
+      "constant": "ABA",
+      "text": "EDC",
+      "new_wording": "CBC",
+      "generate": "EDF",
+      "generate_swapped": "CFD",
+      "generate_text": "EDF",
+      "direct": "EBB",
+      "completions": {
+        "generate": " E -> D -> F",
+        "generate_swapped": " C -> F -> D",
+        "generate_text": " E -> D -> F"
+      }
+    },
+    {
+      "map": 14,
+      "start": "D",
+      "target": "CAF",
+      "donor": "BCE",
+      "neural": "CAF",
+      "swapped": "BCE",
+      "constant": "BAB",
+      "text": "CAF",
+      "new_wording": "CBC",
+      "generate": "CAF",
+      "generate_swapped": "BEA",
+      "generate_text": "CAF",
+      "direct": "EDD",
+      "completions": {
+        "generate": " C -> A -> F",
+        "generate_swapped": " B -> E -> A",
+        "generate_text": " C -> A -> F"
+      }
+    },
+    {
+      "map": 15,
+      "start": "E",
+      "target": "FBA",
+      "donor": "DCA",
+      "neural": "FBA",
+      "swapped": "DCA",
+      "constant": "BAB",
+      "text": "FBA",
+      "new_wording": "FEF",
+      "generate": "DCB",
+      "generate_swapped": "DCF",
+      "generate_text": "FCD",
+      "direct": "FFF",
+      "completions": {
+        "generate": " D -> C -> B",
+        "generate_swapped": " D -> C -> F",
+        "generate_text": " F -> C -> D"
+      }
+    },
+    {
+      "map": 15,
+      "start": "F",
+      "target": "BAC",
+      "donor": "BED",
+      "neural": "BAC",
+      "swapped": "BED",
+      "constant": "EBA",
+      "text": "BAC",
+      "new_wording": "EFE",
+      "generate": "BAC",
+      "generate_swapped": "BED",
+      "generate_text": "BAC",
+      "direct": "BFF",
+      "completions": {
+        "generate": " B -> A -> C",
+        "generate_swapped": " B -> E -> D",
+        "generate_text": " B -> A -> C"
+      }
+    },
+    {
+      "map": 16,
+      "start": "A",
+      "target": "BFC",
+      "donor": "BDE",
+      "neural": "BFC",
+      "swapped": "BDE",
+      "constant": "BCA",
+      "text": "BFC",
+      "new_wording": "BCB",
+      "generate": "BFC",
+      "generate_swapped": "BDC",
+      "generate_text": "BFC",
+      "direct": "BAA",
+      "completions": {
+        "generate": " B -> F -> C",
+        "generate_swapped": " B -> D -> C",
+        "generate_text": " B -> F -> C"
+      }
+    },
+    {
+      "map": 16,
+      "start": "F",
+      "target": "CDE",
+      "donor": "ABD",
+      "neural": "CDE",
+      "swapped": "ABD",
+      "constant": "CAB",
+      "text": "CDE",
+      "new_wording": "BCB",
+      "generate": "CDA",
+      "generate_swapped": "ABD",
+      "generate_text": "CDE",
+      "direct": "CFF",
+      "completions": {
+        "generate": " C -> D -> A",
+        "generate_swapped": " A -> B -> D",
+        "generate_text": " C -> D -> E"
+      }
+    },
+    {
+      "map": 17,
+      "start": "A",
+      "target": "BEF",
+      "donor": "BFC",
+      "neural": "BEF",
+      "swapped": "BFC",
+      "constant": "BCA",
+      "text": "BEF",
+      "new_wording": "BAB",
+      "generate": "BEF",
+      "generate_swapped": "BFC",
+      "generate_text": "BEF",
+      "direct": "BBB",
+      "completions": {
+        "generate": " B -> E -> F",
+        "generate_swapped": " B -> F -> C",
+        "generate_text": " B -> E -> F"
+      }
+    },
+    {
+      "map": 17,
+      "start": "E",
+      "target": "FCD",
+      "donor": "ABF",
+      "neural": "FCD",
+      "swapped": "ABF",
+      "constant": "CAB",
+      "text": "FCD",
+      "new_wording": "BAB",
+      "generate": "FCD",
+      "generate_swapped": "ABF",
+      "generate_text": "FCD",
+      "direct": "FEE",
+      "completions": {
+        "generate": " F -> C -> D",
+        "generate_swapped": " A -> B -> F",
+        "generate_text": " F -> C -> D"
+      }
+    },
+    {
+      "map": 18,
+      "start": "A",
+      "target": "FBE",
+      "donor": "BEF",
+      "neural": "FBE",
+      "swapped": "BEF",
+      "constant": "BCA",
+      "text": "FBE",
+      "new_wording": "BAB",
+      "generate": "BCD",
+      "generate_swapped": "BEF",
+      "generate_text": "FBE",
+      "direct": "BBB",
+      "completions": {
+        "generate": " B -> C -> D",
+        "generate_swapped": " B -> E -> F",
+        "generate_text": " F -> B -> E"
+      }
+    },
+    {
+      "map": 18,
+      "start": "E",
+      "target": "CDA",
+      "donor": "FCD",
+      "neural": "CDA",
+      "swapped": "FCD",
+      "constant": "CAB",
+      "text": "CDA",
+      "new_wording": "ABA",
+      "generate": "CDA",
+      "generate_swapped": "FCD",
+      "generate_text": "CDA",
+      "direct": "CCE",
+      "completions": {
+        "generate": " C -> D -> A",
+        "generate_swapped": " F -> C -> D",
+        "generate_text": " C -> D -> A"
+      }
+    },
+    {
+      "map": 19,
+      "start": "C",
+      "target": "FBE",
+      "donor": "DAF",
+      "neural": "FBE",
+      "swapped": "DAF",
+      "constant": "ABC",
+      "text": "FBE",
+      "new_wording": "BCB",
+      "generate": "FBE",
+      "generate_swapped": "DAF",
+      "generate_text": "FBE",
+      "direct": "DCC",
+      "completions": {
+        "generate": " F -> B -> E",
+        "generate_swapped": " D -> A -> F",
+        "generate_text": " F -> B -> E"
+      }
+    },
+    {
+      "map": 19,
+      "start": "E",
+      "target": "DAC",
+      "donor": "CDA",
+      "neural": "DAC",
+      "swapped": "CDA",
+      "constant": "CAB",
+      "text": "DAC",
+      "new_wording": "FBC",
+      "generate": "DAC",
+      "generate_swapped": "CDA",
+      "generate_text": "DAC",
+      "direct": "DEF",
+      "completions": {
+        "generate": " D -> A -> C",
+        "generate_swapped": " C -> D -> A",
+        "generate_text": " D -> A -> C"
+      }
+    },
+    {
+      "map": 20,
+      "start": "C",
+      "target": "AED",
+      "donor": "FBE",
+      "neural": "AED",
+      "swapped": "FBE",
+      "constant": "ABC",
+      "text": "AED",
+      "new_wording": "FBF",
+      "generate": "AED",
+      "generate_swapped": "FBE",
+      "generate_text": "AFB",
+      "direct": "ACC",
+      "completions": {
+        "generate": " A -> E -> D",
+        "generate_swapped": " F -> B -> E",
+        "generate_text": " A -> F -> B"
+      }
+    },
+    {
+      "map": 20,
+      "start": "D",
+      "target": "BFC",
+      "donor": "ACF",
+      "neural": "BFC",
+      "swapped": "ACF",
+      "constant": "CAB",
+      "text": "BFC",
+      "new_wording": "CFB",
+      "generate": "BFE",
+      "generate_swapped": "ACB",
+      "generate_text": "BFA",
+      "direct": "BDD",
+      "completions": {
+        "generate": " B -> F -> E",
+        "generate_swapped": " A -> C -> B",
+        "generate_text": " B -> F -> A"
+      }
+    },
+    {
+      "map": 21,
+      "start": "B",
+      "target": "DAF",
+      "donor": "FCA",
+      "neural": "DAF",
+      "swapped": "FCA",
+      "constant": "CAB",
+      "text": "DAF",
+      "new_wording": "CBC",
+      "generate": "DAF",
+      "generate_swapped": "FAE",
+      "generate_text": "DAF",
+      "direct": "CCC",
+      "completions": {
+        "generate": " D -> A -> F",
+        "generate_swapped": " F -> A -> E",
+        "generate_text": " D -> A -> F"
+      }
+    },
+    {
+      "map": 21,
+      "start": "C",
+      "target": "BDA",
+      "donor": "AED",
+      "neural": "BDA",
+      "swapped": "AED",
+      "constant": "ABC",
+      "text": "BDA",
+      "new_wording": "BCB",
+      "generate": "BDA",
+      "generate_swapped": "AED",
+      "generate_text": "BDA",
+      "direct": "DCC",
+      "completions": {
+        "generate": " B -> D -> A",
+        "generate_swapped": " A -> E -> D",
+        "generate_text": " B -> D -> A"
+      }
+    },
+    {
+      "map": 22,
+      "start": "A",
+      "target": "BFD",
+      "donor": "FEC",
+      "neural": "BFD",
+      "swapped": "FEC",
+      "constant": "BCA",
+      "text": "BFD",
+      "new_wording": "BCB",
+      "generate": "BFD",
+      "generate_swapped": "DAF",
+      "generate_text": "BFD",
+      "direct": "BAA",
+      "completions": {
+        "generate": " B -> F -> D",
+        "generate_swapped": " D -> A -> F",
+        "generate_text": " B -> F -> D"
+      }
+    },
+    {
+      "map": 22,
+      "start": "D",
+      "target": "CEA",
+      "donor": "AFE",
+      "neural": "CEA",
+      "swapped": "AFE",
+      "constant": "CAB",
+      "text": "CEA",
+      "new_wording": "BCB",
+      "generate": "CEF",
+      "generate_swapped": "AFE",
+      "generate_text": "CE?",
+      "direct": "CDD",
+      "completions": {
+        "generate": " C -> E -> F",
+        "generate_swapped": " A -> F -> E",
+        "generate_text": " C -> E"
+      }
+    },
+    {
+      "map": 23,
+      "start": "F",
+      "target": "ABD",
+      "donor": "DCE",
+      "neural": "ABD",
+      "swapped": "DCE",
+      "constant": "CAB",
+      "text": "ABD",
+      "new_wording": "BCB",
+      "generate": "ABD",
+      "generate_swapped": "DCE",
+      "generate_text": "ABD",
+      "direct": "CFF",
+      "completions": {
+        "generate": " A -> B -> D",
+        "generate_swapped": " D -> C -> E",
+        "generate_text": " A -> B -> D"
+      }
+    },
+    {
+      "map": 23,
+      "start": "E",
+      "target": "CFA",
+      "donor": "ABF",
+      "neural": "CFA",
+      "swapped": "ABF",
+      "constant": "CAB",
+      "text": "CFA",
+      "new_wording": "BCB",
+      "generate": "CFA",
+      "generate_swapped": "ABF",
+      "generate_text": "CFA",
+      "direct": "CEE",
+      "completions": {
+        "generate": " C -> F -> A",
+        "generate_swapped": " A -> B -> F",
+        "generate_text": " C -> F -> A"
+      }
+    },
+    {
+      "map": 24,
+      "start": "B",
+      "target": "FAD",
+      "donor": "CEF",
+      "neural": "FAD",
+      "swapped": "CEF",
+      "constant": "ABA",
+      "text": "FAD",
+      "new_wording": "ABA",
+      "generate": "CDA",
+      "generate_swapped": "CEF",
+      "generate_text": "CAD",
+      "direct": "CBB",
+      "completions": {
+        "generate": " C -> D -> A",
+        "generate_swapped": " C -> E -> F",
+        "generate_text": " C -> A -> D"
+      }
+    },
+    {
+      "map": 24,
+      "start": "C",
+      "target": "BFA",
+      "donor": "EFD",
+      "neural": "BFA",
+      "swapped": "EFD",
+      "constant": "FCF",
+      "text": "BFA",
+      "new_wording": "BAB",
+      "generate": "BAD",
+      "generate_swapped": "EFD",
+      "generate_text": "BAD",
+      "direct": "BCC",
+      "completions": {
+        "generate": " B -> A -> D",
+        "generate_swapped": " E -> F -> D",
+        "generate_text": " B -> A -> D"
+      }
+    },
+    {
+      "map": 25,
+      "start": "A",
+      "target": "EFB",
+      "donor": "DEC",
+      "neural": "EFB",
+      "swapped": "DEC",
+      "constant": "BAB",
+      "text": "EFB",
+      "new_wording": "BCB",
+      "generate": "EFB",
+      "generate_swapped": "DEC",
+      "generate_text": "EFB",
+      "direct": "BAA",
+      "completions": {
+        "generate": " E -> F -> B",
+        "generate_swapped": " D -> E -> C",
+        "generate_text": " E -> F -> B"
+      }
+    },
+    {
+      "map": 25,
+      "start": "B",
+      "target": "CDA",
+      "donor": "FAD",
+      "neural": "CDA",
+      "swapped": "FAD",
+      "constant": "ABA",
+      "text": "CDA",
+      "new_wording": "CBC",
+      "generate": "CFB",
+      "generate_swapped": "CDA",
+      "generate_text": "CFB",
+      "direct": "CBB",
+      "completions": {
+        "generate": " C -> F -> B",
+        "generate_swapped": " C -> D -> A",
+        "generate_text": " C -> F -> B"
+      }
+    },
+    {
+      "map": 26,
+      "start": "D",
+      "target": "EAF",
+      "donor": "AEF",
+      "neural": "EAF",
+      "swapped": "AEF",
+      "constant": "FCF",
+      "text": "EAF",
+      "new_wording": "BCB",
+      "generate": "EFC",
+      "generate_swapped": "AEF",
+      "generate_text": "BAF",
+      "direct": "EDD",
+      "completions": {
+        "generate": " E -> F -> C",
+        "generate_swapped": " A -> E -> F",
+        "generate_text": " B -> A -> F"
+      }
+    },
+    {
+      "map": 26,
+      "start": "F",
+      "target": "CBD",
+      "donor": "BCD",
+      "neural": "CBD",
+      "swapped": "BCD",
+      "constant": "CFC",
+      "text": "CBD",
+      "new_wording": "BCB",
+      "generate": "CBD",
+      "generate_swapped": "BAE",
+      "generate_text": "CBD",
+      "direct": "CFF",
+      "completions": {
+        "generate": " C -> B -> D",
+        "generate_swapped": " B -> A -> E",
+        "generate_text": " C -> B -> D"
+      }
+    },
+    {
+      "map": 27,
+      "start": "E",
+      "target": "BDA",
+      "donor": "AFC",
+      "neural": "BDA",
+      "swapped": "AFC",
+      "constant": "FCF",
+      "text": "BDA",
+      "new_wording": "BAB",
+      "generate": "BDC",
+      "generate_swapped": "FCB",
+      "generate_text": "BDC",
+      "direct": "FEE",
+      "completions": {
+        "generate": " B -> D -> C",
+        "generate_swapped": " F -> C -> B",
+        "generate_text": " B -> D -> C"
+      }
+    },
+    {
+      "map": 27,
+      "start": "B",
+      "target": "DAF",
+      "donor": "DEA",
+      "neural": "DAF",
+      "swapped": "DEA",
+      "constant": "ABA",
+      "text": "DAF",
+      "new_wording": "ABA",
+      "generate": "DFC",
+      "generate_swapped": "DEA",
+      "generate_text": "DAF",
+      "direct": "DBB",
+      "completions": {
+        "generate": " D -> F -> C",
+        "generate_swapped": " D -> E -> A",
+        "generate_text": " D -> A -> F"
+      }
+    },
+    {
+      "map": 28,
+      "start": "F",
+      "target": "AED",
+      "donor": "CEB",
+      "neural": "AED",
+      "swapped": "CEB",
+      "constant": "CFC",
+      "text": "AED",
+      "new_wording": "BAB",
+      "generate": "AEC",
+      "generate_swapped": "BDE",
+      "generate_text": "AEC",
+      "direct": "CFF",
+      "completions": {
+        "generate": " A -> E -> C",
+        "generate_swapped": " B -> D -> E",
+        "generate_text": " A -> E -> C"
+      }
+    },
+    {
+      "map": 28,
+      "start": "A",
+      "target": "EDB",
+      "donor": "FCE",
+      "neural": "EDB",
+      "swapped": "FCE",
+      "constant": "BAB",
+      "text": "EDB",
+      "new_wording": "BAB",
+      "generate": "EBC",
+      "generate_swapped": "FCE",
+      "generate_text": "FCF",
+      "direct": "BAA",
+      "completions": {
+        "generate": " E -> B -> C",
+        "generate_swapped": " F -> C -> E",
+        "generate_text": " F -> C -> F"
+      }
+    },
+    {
+      "map": 29,
+      "start": "B",
+      "target": "FAC",
+      "donor": "CFA",
+      "neural": "FAC",
+      "swapped": "CFA",
+      "constant": "ABA",
+      "text": "FAC",
+      "new_wording": "CBC",
+      "generate": "DBF",
+      "generate_swapped": "DAE",
+      "generate_text": "DBF",
+      "direct": "CBB",
+      "completions": {
+        "generate": " D -> B -> F",
+        "generate_swapped": " D -> A -> E",
+        "generate_text": " D -> B -> F"
+      }
+    },
+    {
+      "map": 29,
+      "start": "A",
+      "target": "CED",
+      "donor": "EDB",
+      "neural": "CED",
+      "swapped": "EDB",
+      "constant": "BAB",
+      "text": "CED",
+      "new_wording": "BCB",
+      "generate": "CED",
+      "generate_swapped": "EBC",
+      "generate_text": "CEF",
+      "direct": "BAA",
+      "completions": {
+        "generate": " C -> E -> D",
+        "generate_swapped": " E -> B -> C",
+        "generate_text": " C -> E -> F"
+      }
+    },
+    {
+      "map": 30,
+      "start": "B",
+      "target": "EAC",
+      "donor": "FAC",
+      "neural": "EAC",
+      "swapped": "FAC",
+      "constant": "ABA",
+      "text": "EAC",
+      "new_wording": "FBF",
+      "generate": "DAC",
+      "generate_swapped": "DBF",
+      "generate_text": "DBE",
+      "direct": "CBB",
+      "completions": {
+        "generate": " D -> A -> C",
+        "generate_swapped": " D -> B -> F",
+        "generate_text": " D -> B -> E"
+      }
+    },
+    {
+      "map": 30,
+      "start": "C",
+      "target": "FDB",
+      "donor": "EDB",
+      "neural": "FDB",
+      "swapped": "EDB",
+      "constant": "FCF",
+      "text": "FDB",
+      "new_wording": "FBF",
+      "generate": "FEA",
+      "generate_swapped": "EDB",
+      "generate_text": "FAC",
+      "direct": "ACC",
+      "completions": {
+        "generate": " F -> E -> A",
+        "generate_swapped": " E -> D -> B",
+        "generate_text": " F -> A -> C"
+      }
+    },
+    {
+      "map": 31,
+      "start": "A",
+      "target": "BCE",
+      "donor": "CFD",
+      "neural": "BCE",
+      "swapped": "CFD",
+      "constant": "BAB",
+      "text": "BCE",
+      "new_wording": "BAB",
+      "generate": "BCD",
+      "generate_swapped": "CFE",
+      "generate_text": "BCD",
+      "direct": "BBB",
+      "completions": {
+        "generate": " B -> C -> D",
+        "generate_swapped": " C -> F -> E",
+        "generate_text": " B -> C -> D"
+      }
+    },
+    {
+      "map": 31,
+      "start": "B",
+      "target": "CEF",
+      "donor": "EAC",
+      "neural": "CEF",
+      "swapped": "EAC",
+      "constant": "ABA",
+      "text": "CEF",
+      "new_wording": "ABA",
+      "generate": "CEF",
+      "generate_swapped": "DAC",
+      "generate_text": "CEF",
+      "direct": "CBB",
+      "completions": {
+        "generate": " C -> E -> F",
+        "generate_swapped": " D -> A -> C",
+        "generate_text": " C -> E -> F"
+      }
+    },
+    {
+      "map": 32,
+      "start": "F",
+      "target": "ACE",
+      "donor": "BDA",
+      "neural": "ACE",
+      "swapped": "BDA",
+      "constant": "CBC",
+      "text": "ACE",
+      "new_wording": "BCB",
+      "generate": "ACE",
+      "generate_swapped": "BDA",
+      "generate_text": "ACE",
+      "direct": "BFF",
+      "completions": {
+        "generate": " A -> C -> E",
+        "generate_swapped": " B -> D -> A",
+        "generate_text": " A -> C -> E"
+      }
+    },
+    {
+      "map": 32,
+      "start": "D",
+      "target": "FAC",
+      "donor": "ACE",
+      "neural": "FAC",
+      "swapped": "ACE",
+      "constant": "CBC",
+      "text": "FAC",
+      "new_wording": "ABC",
+      "generate": "BEF",
+      "generate_swapped": "ACE",
+      "generate_text": "FA?",
+      "direct": "EDD",
+      "completions": {
+        "generate": " B -> E -> F",
+        "generate_swapped": " A -> C -> E",
+        "generate_text": " F -> A"
+      }
+    },
+    {
+      "map": 33,
+      "start": "B",
+      "target": "EDF",
+      "donor": "DFA",
+      "neural": "EDF",
+      "swapped": "DFA",
+      "constant": "CBC",
+      "text": "EDF",
+      "new_wording": "ABA",
+      "generate": "EDF",
+      "generate_swapped": "CED",
+      "generate_text": "EDF",
+      "direct": "CBB",
+      "completions": {
+        "generate": " E -> D -> F",
+        "generate_swapped": " C -> E -> D",
+        "generate_text": " E -> D -> F"
+      }
+    },
+    {
+      "map": 33,
+      "start": "D",
+      "target": "FAC",
+      "donor": "FAC",
+      "neural": "FAC",
+      "swapped": "FAC",
+      "constant": "CBC",
+      "text": "FAC",
+      "new_wording": "BAB",
+      "generate": "FAE",
+      "generate_swapped": "BEF",
+      "generate_text": "FAE",
+      "direct": "FDD",
+      "completions": {
+        "generate": " F -> A -> E",
+        "generate_swapped": " B -> E -> F",
+        "generate_text": " F -> A -> E"
+      }
+    },
+    {
+      "map": 34,
+      "start": "A",
+      "target": "DEB",
+      "donor": "CBE",
+      "neural": "DEB",
+      "swapped": "CBE",
+      "constant": "BCB",
+      "text": "DEB",
+      "new_wording": "BCB",
+      "generate": "DCA",
+      "generate_swapped": "CBE",
+      "generate_text": "DAD",
+      "direct": "BAA",
+      "completions": {
+        "generate": " D -> C -> A",
+        "generate_swapped": " C -> B -> E",
+        "generate_text": " D -> A -> D"
+      }
+    },
+    {
+      "map": 34,
+      "start": "C",
+      "target": "ADE",
+      "donor": "BED",
+      "neural": "ADE",
+      "swapped": "BED",
+      "constant": "BCB",
+      "text": "ADE",
+      "new_wording": "BCB",
+      "generate": "ADB",
+      "generate_swapped": "BED",
+      "generate_text": "ADE",
+      "direct": "DCC",
+      "completions": {
+        "generate": " A -> D -> B",
+        "generate_swapped": " B -> E -> D",
+        "generate_text": " A -> D -> E"
+      }
+    },
+    {
+      "map": 35,
+      "start": "C",
+      "target": "BFE",
+      "donor": "ADE",
+      "neural": "BFE",
+      "swapped": "ADE",
+      "constant": "BCB",
+      "text": "BFE",
+      "new_wording": "BCB",
+      "generate": "BFD",
+      "generate_swapped": "ADB",
+      "generate_text": "BFE",
+      "direct": "DCC",
+      "completions": {
+        "generate": " B -> F -> D",
+        "generate_swapped": " A -> D -> B",
+        "generate_text": " B -> F -> E"
+      }
+    },
+    {
+      "map": 35,
+      "start": "D",
+      "target": "ACB",
+      "donor": "EBF",
+      "neural": "ACB",
+      "swapped": "EBF",
+      "constant": "CBC",
+      "text": "ACB",
+      "new_wording": "CBC",
+      "generate": "ACB",
+      "generate_swapped": "EBF",
+      "generate_text": "ACB",
+      "direct": "CDD",
+      "completions": {
+        "generate": " A -> C -> B",
+        "generate_swapped": " E -> B -> F",
+        "generate_text": " A -> C -> B"
+      }
+    },
+    {
+      "map": 36,
+      "start": "E",
+      "target": "CAF",
+      "donor": "DAC",
+      "neural": "CAF",
+      "swapped": "DAC",
+      "constant": "CBC",
+      "text": "CAF",
+      "new_wording": "BAB",
+      "generate": "CAF",
+      "generate_swapped": "DAC",
+      "generate_text": "CAF",
+      "direct": "CEC",
+      "completions": {
+        "generate": " C -> A -> F",
+        "generate_swapped": " D -> A -> C",
+        "generate_text": " C -> A -> F"
+      }
+    },
+    {
+      "map": 36,
+      "start": "C",
+      "target": "AFB",
+      "donor": "BFE",
+      "neural": "AFB",
+      "swapped": "BFE",
+      "constant": "BCB",
+      "text": "AFB",
+      "new_wording": "ABA",
+      "generate": "AFB",
+      "generate_swapped": "BFD",
+      "generate_text": "AFB",
+      "direct": "ACC",
+      "completions": {
+        "generate": " A -> F -> B",
+        "generate_swapped": " B -> F -> D",
+        "generate_text": " A -> F -> B"
+      }
+    },
+    {
+      "map": 37,
+      "start": "A",
+      "target": "FCD",
+      "donor": "FBD",
+      "neural": "FCD",
+      "swapped": "FBD",
+      "constant": "BCB",
+      "text": "FCD",
+      "new_wording": "CBC",
+      "generate": "FEB",
+      "generate_swapped": "FBD",
+      "generate_text": "FDE",
+      "direct": "BBB",
+      "completions": {
+        "generate": " F -> E -> B",
+        "generate_swapped": " F -> B -> D",
+        "generate_text": " F -> D -> E"
+      }
+    },
+    {
+      "map": 37,
+      "start": "D",
+      "target": "EBA",
+      "donor": "ECA",
+      "neural": "EBA",
+      "swapped": "ECA",
+      "constant": "CBC",
+      "text": "EBA",
+      "new_wording": "CBC",
+      "generate": "EBA",
+      "generate_swapped": "BFA",
+      "generate_text": "CBA",
+      "direct": "EDD",
+      "completions": {
+        "generate": " E -> B -> A",
+        "generate_swapped": " B -> F -> A",
+        "generate_text": " C -> B -> A"
+      }
+    },
+    {
+      "map": 38,
+      "start": "A",
+      "target": "BDE",
+      "donor": "FCD",
+      "neural": "BDE",
+      "swapped": "FCD",
+      "constant": "BCB",
+      "text": "BDE",
+      "new_wording": "BFB",
+      "generate": "CFE",
+      "generate_swapped": "FEB",
+      "generate_text": "CFE",
+      "direct": "BAA",
+      "completions": {
+        "generate": " C -> F -> E",
+        "generate_swapped": " F -> E -> B",
+        "generate_text": " C -> F -> E"
+      }
+    },
+    {
+      "map": 38,
+      "start": "C",
+      "target": "ABD",
+      "donor": "DEB",
+      "neural": "ABD",
+      "swapped": "DEB",
+      "constant": "BCB",
+      "text": "ABD",
+      "new_wording": "FBF",
+      "generate": "AFE",
+      "generate_swapped": "DEB",
+      "generate_text": "ABD",
+      "direct": "ACC",
+      "completions": {
+        "generate": " A -> F -> E",
+        "generate_swapped": " D -> E -> B",
+        "generate_text": " A -> B -> D"
+      }
+    },
+    {
+      "map": 39,
+      "start": "C",
+      "target": "EFB",
+      "donor": "ABD",
+      "neural": "EFB",
+      "swapped": "ABD",
+      "constant": "BCB",
+      "text": "EFB",
+      "new_wording": "BCB",
+      "generate": "EDA",
+      "generate_swapped": "AFE",
+      "generate_text": "EFB",
+      "direct": "ECC",
+      "completions": {
+        "generate": " E -> D -> A",
+        "generate_swapped": " A -> F -> E",
+        "generate_text": " E -> F -> B"
+      }
+    },
+    {
+      "map": 39,
+      "start": "A",
+      "target": "CEF",
+      "donor": "BDE",
+      "neural": "CEF",
+      "swapped": "BDE",
+      "constant": "BCB",
+      "text": "CEF",
+      "new_wording": "BCB",
+      "generate": "CE?",
+      "generate_swapped": "CFE",
+      "generate_text": "CEB",
+      "direct": "CBB",
+      "completions": {
+        "generate": " C -> E",
+        "generate_swapped": " C -> F -> E",
+        "generate_text": " C -> E -> B"
+      }
+    },
+    {
+      "map": 40,
+      "start": "B",
+      "target": "CAE",
+      "donor": "FED",
+      "neural": "CAE",
+      "swapped": "FEF",
+      "constant": "EFE",
+      "text": "CAE",
+      "new_wording": "ABA",
+      "generate": "CAE",
+      "generate_swapped": "FAD",
+      "generate_text": "CAE",
+      "direct": "CBB",
+      "completions": {
+        "generate": " C -> A -> E",
+        "generate_swapped": " F -> A -> D",
+        "generate_text": " C -> A -> E"
+      }
+    },
+    {
+      "map": 40,
+      "start": "A",
+      "target": "EDF",
+      "donor": "BFE",
+      "neural": "EDF",
+      "swapped": "BFE",
+      "constant": "BEF",
+      "text": "EDF",
+      "new_wording": "BAB",
+      "generate": "CBF",
+      "generate_swapped": "CDB",
+      "generate_text": "ECB",
+      "direct": "BAA",
+      "completions": {
+        "generate": " C -> B -> F",
+        "generate_swapped": " C -> D -> B",
+        "generate_text": " E -> C -> B"
+      }
+    },
+    {
+      "map": 41,
+      "start": "C",
+      "target": "ADB",
+      "donor": "AED",
+      "neural": "ADB",
+      "swapped": "AED",
+      "constant": "BEF",
+      "text": "ADB",
+      "new_wording": "BCB",
+      "generate": "AEF",
+      "generate_swapped": "AEB",
+      "generate_text": "ABE",
+      "direct": "CCC",
+      "completions": {
+        "generate": " A -> E -> F",
+        "generate_swapped": " A -> E -> B",
+        "generate_text": " A -> B -> E"
+      }
+    },
+    {
+      "map": 41,
+      "start": "F",
+      "target": "CAD",
+      "donor": "BCA",
+      "neural": "CAD",
+      "swapped": "BCA",
+      "constant": "EFE",
+      "text": "CAD",
+      "new_wording": "BCB",
+      "generate": "CAB",
+      "generate_swapped": "BCA",
+      "generate_text": "CAD",
+      "direct": "CFF",
+      "completions": {
+        "generate": " C -> A -> B",
+        "generate_swapped": " B -> C -> A",
+        "generate_text": " C -> A -> D"
+      }
+    },
+    {
+      "map": 42,
+      "start": "D",
+      "target": "FAB",
+      "donor": "BEF",
+      "neural": "FAB",
+      "swapped": "BEF",
+      "constant": "EFE",
+      "text": "FAB",
+      "new_wording": "BCB",
+      "generate": "FAB",
+      "generate_swapped": "BEF",
+      "generate_text": "FAB",
+      "direct": "EDD",
+      "completions": {
+        "generate": " F -> A -> B",
+        "generate_swapped": " B -> E -> F",
+        "generate_text": " F -> A -> B"
+      }
+    },
+    {
+      "map": 42,
+      "start": "E",
+      "target": "DFA",
+      "donor": "FCA",
+      "neural": "DFA",
+      "swapped": "FCA",
+      "constant": "FEF",
+      "text": "DFA",
+      "new_wording": "BCB",
+      "generate": "DFA",
+      "generate_swapped": "FCA",
+      "generate_text": "DFA",
+      "direct": "DEE",
+      "completions": {
+        "generate": " D -> F -> A",
+        "generate_swapped": " F -> C -> A",
+        "generate_text": " D -> F -> A"
+      }
+    },
+    {
+      "map": 43,
+      "start": "E",
+      "target": "BFA",
+      "donor": "DFA",
+      "neural": "BFA",
+      "swapped": "DFA",
+      "constant": "FEF",
+      "text": "BFA",
+      "new_wording": "BCB",
+      "generate": "BFA",
+      "generate_swapped": "DFA",
+      "generate_text": "BFA",
+      "direct": "FEE",
+      "completions": {
+        "generate": " B -> F -> A",
+        "generate_swapped": " D -> F -> A",
+        "generate_text": " B -> F -> A"
+      }
+    },
+    {
+      "map": 43,
+      "start": "A",
+      "target": "CDE",
+      "donor": "BCE",
+      "neural": "CDE",
+      "swapped": "BCE",
+      "constant": "BEF",
+      "text": "CDE",
+      "new_wording": "BCB",
+      "generate": "CDE",
+      "generate_swapped": "BCD",
+      "generate_text": "CDB",
+      "direct": "BBA",
+      "completions": {
+        "generate": " C -> D -> E",
+        "generate_swapped": " B -> C -> D",
+        "generate_text": " C -> D -> B"
+      }
+    },
+    {
+      "map": 44,
+      "start": "D",
+      "target": "AFE",
+      "donor": "EBF",
+      "neural": "AFE",
+      "swapped": "EBF",
+      "constant": "EFE",
+      "text": "AFE",
+      "new_wording": "BAB",
+      "generate": "BCE",
+      "generate_swapped": "CA?",
+      "generate_text": "AFE",
+      "direct": "EDD",
+      "completions": {
+        "generate": " B -> C -> E",
+        "generate_swapped": " C -> A",
+        "generate_text": " A -> F -> E"
+      }
+    },
+    {
+      "map": 44,
+      "start": "F",
+      "target": "EBC",
+      "donor": "ACD",
+      "neural": "EBC",
+      "swapped": "ACD",
+      "constant": "EFE",
+      "text": "EBC",
+      "new_wording": "BAB",
+      "generate": "EBC",
+      "generate_swapped": "ACD",
+      "generate_text": "EBC",
+      "direct": "EFF",
+      "completions": {
+        "generate": " E -> B -> C",
+        "generate_swapped": " A -> C -> D",
+        "generate_text": " E -> B -> C"
+      }
+    },
+    {
+      "map": 45,
+      "start": "E",
+      "target": "CFD",
+      "donor": "BCD",
+      "neural": "CFD",
+      "swapped": "BCD",
+      "constant": "FEF",
+      "text": "CFD",
+      "new_wording": "BAB",
+      "generate": "CFD",
+      "generate_swapped": "BCD",
+      "generate_text": "CFD",
+      "direct": "FEE",
+      "completions": {
+        "generate": " C -> F -> D",
+        "generate_swapped": " B -> C -> D",
+        "generate_text": " C -> F -> D"
+      }
+    },
+    {
+      "map": 45,
+      "start": "C",
+      "target": "FDB",
+      "donor": "DAF",
+      "neural": "FDB",
+      "swapped": "DAF",
+      "constant": "BEF",
+      "text": "FDB",
+      "new_wording": "BAB",
+      "generate": "FDA",
+      "generate_swapped": "DAF",
+      "generate_text": "FDA",
+      "direct": "DCC",
+      "completions": {
+        "generate": " F -> D -> A",
+        "generate_swapped": " D -> A -> F",
+        "generate_text": " F -> D -> A"
+      }
+    },
+    {
+      "map": 46,
+      "start": "A",
+      "target": "DBF",
+      "donor": "ECF",
+      "neural": "DBF",
+      "swapped": "ECF",
+      "constant": "BEF",
+      "text": "DBF",
+      "new_wording": "BFB",
+      "generate": "DBF",
+      "generate_swapped": "BFD",
+      "generate_text": "DBF",
+      "direct": "BAA",
+      "completions": {
+        "generate": " D -> B -> F",
+        "generate_swapped": " B -> F -> D",
+        "generate_text": " D -> B -> F"
+      }
+    },
+    {
+      "map": 46,
+      "start": "C",
+      "target": "ADB",
+      "donor": "FDB",
+      "neural": "ADB",
+      "swapped": "FDB",
+      "constant": "BEF",
+      "text": "ADB",
+      "new_wording": "FBF",
+      "generate": "ADB",
+      "generate_swapped": "FDA",
+      "generate_text": "ADB",
+      "direct": "CCC",
+      "completions": {
+        "generate": " A -> D -> B",
+        "generate_swapped": " F -> D -> A",
+        "generate_text": " A -> D -> B"
+      }
+    },
+    {
+      "map": 47,
+      "start": "F",
+      "target": "EDC",
+      "donor": "ECA",
+      "neural": "EFE",
+      "swapped": "ECA",
+      "constant": "EFE",
+      "text": "EDC",
+      "new_wording": "ABA",
+      "generate": "EDC",
+      "generate_swapped": "EBF",
+      "generate_text": "EDC",
+      "direct": "EFF",
+      "completions": {
+        "generate": " E -> D -> C",
+        "generate_swapped": " E -> B -> F",
+        "generate_text": " E -> D -> C"
+      }
+    },
+    {
+      "map": 47,
+      "start": "D",
+      "target": "CAB",
+      "donor": "BFE",
+      "neural": "CAB",
+      "swapped": "BFE",
+      "constant": "EFE",
+      "text": "CAB",
+      "new_wording": "BAB",
+      "generate": "CAB",
+      "generate_swapped": "BFA",
+      "generate_text": "CAB",
+      "direct": "CDA",
+      "completions": {
+        "generate": " C -> A -> B",
+        "generate_swapped": " B -> F -> A",
+        "generate_text": " C -> A -> B"
+      }
+    }
+  ],
+  "warm_20": {
+    "transfer": {
+      "median_ms": 34.2,
+      "p95_ms": 40.4
+    },
+    "three_hops": {
+      "median_ms": 432.9,
+      "p95_ms": 454.3
+    },
+    "generate": {
+      "median_ms": 613.8,
+      "p95_ms": 624.2
+    }
+  },
+  "models": [
+    {
+      "model": "gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+    },
+    {
+      "model": "unsloth/llama-3.2-1b-instruct-unsloth-bnb-4bit",
+      "revision": "8eb7999dc1d92775e7b5f75754a29c3fbdb32723"
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 3060",
+  "torch": "2.10.0+cu130"
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>Document handoff · MRX Lab</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/lab.css">
+  <link rel="stylesheet" href="/documents.css">
+  <script type="module" src="/documents.js"></script>
+</head>
+<body>
+  <!-- Lucide icons. See ../LUCIDE-LICENSE.txt. -->
+  <div hidden id="sprites"><svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="glyph-activity" viewBox="0 0 24 24">
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</symbol>
+<symbol id="glyph-clipboard-paste" viewBox="0 0 24 24">
+  <path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z" />
+  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10" />
+  <path d="m17 10 4 4-4 4" />
+</symbol>
+<symbol id="glyph-upload" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="17 8 12 3 7 8" />
+  <line x1="12" x2="12" y1="3" y2="15" />
+</symbol>
+<symbol id="glyph-pause" viewBox="0 0 24 24">
+  <rect x="14" y="4" width="4" height="16" rx="1" />
+  <rect x="6" y="4" width="4" height="16" rx="1" />
+</symbol>
+<symbol id="glyph-play" viewBox="0 0 24 24">
+  <polygon points="6 3 20 12 6 21 6 3" />
+</symbol>
+<symbol id="glyph-trash-2" viewBox="0 0 24 24">
+  <path d="M3 6h18" />
+  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+  <line x1="10" x2="10" y1="11" y2="17" />
+  <line x1="14" x2="14" y1="11" y2="17" />
+</symbol>
+<symbol id="glyph-file-up" viewBox="0 0 24 24">
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M12 12v6" />
+  <path d="m15 15-3-3-3 3" />
+</symbol>
+<symbol id="glyph-file-text" viewBox="0 0 24 24">
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</symbol>
+<symbol id="glyph-arrow-up-right" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol>
+<symbol id="glyph-messages-square" viewBox="0 0 24 24">
+  <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+  <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+</symbol>
+<symbol id="glyph-send-horizontal" viewBox="0 0 24 24">
+  <path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z" />
+  <path d="M6 12h16" />
+</symbol>
+<symbol id="glyph-square" viewBox="0 0 24 24">
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+</symbol>
+<symbol id="glyph-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol>
+</svg></div>
+  <header>
+    <div class="shell bar">
+      <a href="/" class="brand" aria-label="MRX document lab"><img src="/mark.svg" alt="">mrx<span>.</span></a>
+      <nav aria-label="Experiment">
+        <span class="tab selected" aria-current="page"><svg><use href="#glyph-activity"/></svg>Live lab</span>
+        <button class="tab" id="results">Results</button>
+        <button class="tab" id="method">How it works</button>
+      </nav>
+      <div class="device"><span class="light"></span><span id="device">Connecting</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <div class="title"><h1>Document handoff</h1><span class="tag">Phase 03</span></div>
+        <p>Model A reads once. Ask Model B in your own words.</p>
+      </div>
+      <div class="actions">
+        <input type="file" hidden id="file" aria-label="Choose document">
+        <button class="button" id="paste"><svg><use href="#glyph-clipboard-paste"/></svg>Paste text</button>
+        <button class="button primary" id="open"><svg><use href="#glyph-upload"/></svg>Open file</button>
+      </div>
+    </div>
+    <section class="stage card" id="stage" aria-label="Live model activity">
+      <div class="space">
+        <canvas id="field" aria-label="Model A and B. The central grid shows 28 layers of the source model's saved attention values."></canvas>
+        <div class="stage-top">
+          <div class="label cyan"><i></i>Model A <span>/ Source</span></div>
+          <div class="label amber" id="packetLabel">Awaiting file</div>
+          <div class="label green"><i></i>Model B <span>/ Reader</span></div>
+        </div>
+        <div class="stage-bottom">
+          <div><strong>Qwen2.5 <em>1.5B</em></strong><small>Base · 28 layers</small></div>
+          <button class="packet" id="packet"><strong id="packetSize">No state yet</strong><small id="packetId">Inspect transfer</small></button>
+          <div><strong>Qwen2.5 <em>1.5B</em></strong><small>Instruct · 28 layers</small></div>
+        </div>
+      </div>
+      <div class="telemetry">
+        <div role="status" id="status"><span class="light"></span><span id="statusText">Loading local models</span></div>
+        <div class="timings"><span>Transfer <b id="transferTime">—</b></span><span>First token <b id="firstTime">—</b></span><span>Answer <b id="answerTime">—</b></span></div>
+        <button class="flat" id="pause" aria-label="Pause motion"><svg><use href="#glyph-pause"/></svg></button>
+      </div>
+    </section>
+    <div id="notice" role="alert" hidden></div>
+    <div class="work">
+      <section class="card" id="drop">
+        <div class="cardHead">
+          <h2><span class="badge">A</span>Source document</h2>
+          <div class="actions">
+            <button class="subtle" id="sample">Try example</button>
+            <button class="subtle" id="clear" hidden><svg><use href="#glyph-trash-2"/></svg>Clear</button>
+          </div>
+        </div>
+        <button class="empty" id="empty">
+          <svg><use href="#glyph-file-up"/></svg>
+          <strong>Drop a file here or choose a document</strong>
+          <span>PDF, Word, slides, spreadsheets, text or images</span>
+        </button>
+        <button id="preview" hidden title="Read the full extracted text">
+          <span class="filebar"><svg><use href="#glyph-file-text"/></svg><strong id="title"></strong><span class="count" id="amount"></span><svg><use href="#glyph-arrow-up-right"/></svg></span>
+          <span id="excerpt"></span>
+        </button>
+        <div class="foot focusBar">
+          <button id="inspect" class="subtle" disabled>Reader attention<svg><use href="#glyph-arrow-up-right"/></svg></button>
+          <div id="meter" aria-label="Attention distribution across the document"></div>
+        </div>
+      </section>
+      <section class="card askCard">
+        <div class="cardHead">
+          <h2><span class="badge green">B</span>Ask the reader</h2>
+          <div class="actions">
+            <button id="evidence" class="subtle" disabled>Check evidence</button>
+            <button id="history" class="subtle"><svg><use href="#glyph-messages-square"/></svg><span id="historyLabel">History</span></button>
+          </div>
+        </div>
+        <div class="answerPane" aria-live="polite">
+          <div id="asked" hidden></div>
+          <div id="answer">Open a document or paste text to begin.</div>
+          <div class="count" id="usage"></div>
+        </div>
+        <div class="prompts" id="prompts"></div>
+        <form id="ask">
+          <textarea rows="1" id="question" maxlength="2000" aria-label="Ask about this document" placeholder="Ask about this document…" disabled></textarea>
+          <button class="button answerBtn" id="send" type="submit" disabled>Ask<svg><use href="#glyph-send-horizontal"/></svg></button>
+          <button class="button" id="stop" type="button" hidden>Stop<svg><use href="#glyph-square"/></svg></button>
+        </form>
+      </section>
+    </div>
+    <footer><span>Local inference · 16 MiB per file · up to 65,536 tokens</span><span id="scope">Each question uses the same saved state.</span></footer>
+  </main>
+  <dialog id="details" aria-labelledby="dialogTitle">
+    <div class="dialogHead"><h2 id="dialogTitle"></h2><button class="flat" id="close" aria-label="Close"><svg><use href="#glyph-x"/></svg></button></div>
+    <div id="body"></div>
+  </dialog>
+</body>
+</html>

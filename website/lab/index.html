@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080b10" />
+    <meta
+      name="description"
+      content="Replay real MRX document transfers between Qwen2.5 Base and Instruct. Compare paired documents, reader attention and all 40 benchmark answers."
+    />
+    <title>Document handoff · MRX Research Lab</title>
+    <link rel="icon" href="../assets/mrx-mark.svg" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./replay.css" />
+    <script type="module" src="./replay.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <a href="../" class="brand" aria-label="MRX home"
+          ><img src="../assets/mrx-mark.svg" alt="" />mrx<span>.</span></a
+        >
+        <nav aria-label="Research lab">
+          <a class="tab" href="./" aria-current="page">Document lab</a>
+          <a class="tab" href="../guide/handoff.html">Route lab</a>
+          <a class="tab" href="#results">Results</a>
+          <a class="tab" href="../guide/documents.html">How it works</a>
+        </nav>
+        <div class="device"><span class="light"></span> Recorded run · RTX 3060</div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <div>
+          <div class="title">
+            <h1>Document handoff</h1>
+            <span class="tag">Phase 03</span>
+          </div>
+          <p>Model A reads once. Explore 40 recorded answers from Model B.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="../guide/documents.html#run-locally"
+            >Run locally <span aria-hidden="true">↗</span></a
+          >
+          <button id="play" class="button primary" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4v6h6M5 10a8 8 0 1 1 .5 6" />
+            </svg>
+            <span id="playLabel">Replay transfer</span>
+          </button>
+        </div>
+      </div>
+      <noscript
+        ><p>
+          Turn on JavaScript for the replay, or
+          <a href="../guide/documents.html#measured-results">read the results and method</a>.
+        </p></noscript
+      >
+      <p id="error" role="alert" hidden>
+        Couldn’t load the recordings.
+        <a href="../guide/documents.html#measured-results">Read the results</a> or
+        <a href="./">try again</a>.
+      </p>
+      <div id="viewer" hidden>
+        <section class="stage card" id="stage" aria-label="Recorded model activity">
+          <div class="space">
+            <canvas
+              id="field"
+              aria-label="Illustrative models and the recorded strength of 64 channel groups at each of 28 layers"
+            ></canvas>
+            <div class="stage-top">
+              <div class="label cyan"><i></i>Model A <span>/ Source</span></div>
+              <div class="label amber">Saved state</div>
+              <div class="label green"><i></i>Model B <span>/ Reader</span></div>
+            </div>
+            <div class="stage-bottom">
+              <div>
+                <strong>Qwen2.5 <em>1.5B</em></strong
+                ><small>Base · 28 layers</small>
+              </div>
+              <button class="packet" id="packet">
+                <strong id="size"></strong><small id="packetLabel">Inspect transfer</small>
+              </button>
+              <div>
+                <strong>Qwen2.5 <em>1.5B</em></strong
+                ><small>Instruct · 28 layers</small>
+              </div>
+            </div>
+          </div>
+          <div class="telemetry">
+            <div id="status">
+              <span class="light"></span><span id="statusText">Recorded run</span>
+            </div>
+            <div class="timings">
+              <span>Transfer <b id="capture"></b></span>
+              <span>First token <b id="first"></b></span>
+              <span>Answer <b id="duration"></b></span>
+            </div>
+            <button class="flat" id="pause" aria-label="Pause motion" title="Pause motion">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M6 4v12M14 4v12" stroke-width="3" />
+              </svg>
+            </button>
+          </div>
+        </section>
+        <div class="work">
+          <section class="card">
+            <div class="cardHead">
+              <h2><span class="badge">A</span>Source document</h2>
+              <span class="count" id="tokens"></span>
+            </div>
+            <div class="pickers">
+              <select aria-label="Choose document" id="doc">
+                <option>Runnel arts festival</option>
+                <option>Northstar expedition</option>
+                <option>Juniper studio</option>
+                <option>Science field trip</option>
+              </select>
+              <div class="versions" role="group" aria-label="Document version">
+                <button id="v1" aria-pressed="true">V1</button>
+                <button id="v2" aria-pressed="false">V2</button>
+              </div>
+            </div>
+            <p id="source"></p>
+            <div class="foot attention">
+              <button id="inspect" class="subtle">Reader attention ↗</button>
+              <div id="meter" aria-label="Attention by source region"></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="cardHead">
+              <h2><span class="badge green">B</span>Reader response</h2>
+              <button class="subtle" id="evidence">Check evidence ↗</button>
+            </div>
+            <div class="pickers">
+              <select aria-label="Choose a recorded question" id="question"></select>
+              <div class="arrows">
+                <button aria-label="Previous question" id="prev">←</button>
+                <button aria-label="Next question" id="next">→</button>
+              </div>
+            </div>
+            <div class="outcome" aria-live="polite" aria-atomic="true">
+              <p id="asked"></p>
+              <p id="answer"></p>
+              <small id="grade"></small>
+            </div>
+            <div class="foot">
+              <button id="compare" class="subtle">Compare versions ↗</button>
+              <button id="share" class="subtle">Copy example link</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="results" aria-labelledby="resultTitle">
+        <div class="cardHead">
+          <h2 id="resultTitle">Benchmark results</h2>
+          <a href="./results.json" download="mrx-document-results.json"
+            >Download all 40 answers ↓</a
+          >
+        </div>
+        <p>
+          Eight fictional documents in four pairs. Each pair changes key facts and keeps the same
+          five questions.
+        </p>
+        <div class="card tableWrap" role="region" aria-label="Benchmark scores" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Input to B</th>
+                <th>Facts</th>
+                <th>Links</th>
+                <th>Math</th>
+                <th>Missing</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="scores">
+              <!-- benchmark -->
+            </tbody>
+          </table>
+        </div>
+        <p>
+          B retrieved all 16 direct facts. On the four questions that required combining facts, it
+          gave the same answer on both versions of every pair. That earned 4 out of 8 while missing
+          every changed relationship.
+        </p>
+        <p>
+          <a href="../guide/documents.html#measured-results">Scoring and limitations ↗</a> ·
+          <a href="./replay.json" download="mrx-document-replay.json">Download replay data ↓</a>
+        </p>
+      </section>
+    </main>
+    <footer class="shell">
+      <a href="../">← MRX home</a>
+      <a href="../guide/transfer-results.html">Digit transfer</a>
+      <a href="../guide/handoff.html">Route handoff</a>
+      <a href="../guide/documents.html">Document guide</a>
+    </footer>
+    <dialog id="detail" aria-labelledby="heading">
+      <div class="dialogHead">
+        <h2 id="heading"></h2>
+        <button class="flat" id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>

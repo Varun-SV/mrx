@@ -11,6 +11,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Raised the minimum supported runtime from Node.js 20 to Node.js 22.12
 
 ### Added
+- Local document handoff lab with Qwen2.5 cache transfer, free-form questions, live attention measurements, evidence checks and a paired benchmark (`npm run documents` from a source checkout)
+- Live neural handoff lab with reusable route states, streamed predictions, a map swap test and saved benchmark results (`npm run routes` from a source checkout)
+- Local neural handoff research prototype with a streaming console, frozen model pairs, and controlled benchmarks (`npm run latent` from a source checkout)
 - Website: full-screen "The Split" landing page — a self-hosted Three.js particle field that re-forms per scroll chapter (prompt beam and prism, role sculptures, relay, providers, config, wordmark) with a boot sequence, pinned roles story, HUD and graceful fallbacks
 - Initial project structure
 - Three interaction modes: Planner→Executor, Think-then-Answer, Manual

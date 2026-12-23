@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
-import { extname, resolve } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 const root = resolve(process.env.SITE_ROOT || 'dist');
 const types = {
   '.html': 'text/html',
   '.css': 'text/css',
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
+  '.json': 'application/json',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 };
@@ -19,7 +20,7 @@ const server = createServer(async (req, res) => {
       '',
     );
     const file = resolve(root, '.' + (path.endsWith('/') ? path + 'index.html' : path));
-    if (!file.startsWith(root + '/')) throw new Error('Outside root');
+    if (!file.startsWith(root + sep)) throw new Error('Outside root');
     const data = await readFile(file);
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
     res.end(data);
@@ -165,6 +166,54 @@ try {
   await page.goBack();
   assert.match(page.url(), /configuration.html$/);
   console.log('PASS: on-site guides and browser-back navigation');
+  const lab = await browser.newPage({ reducedMotion: 'reduce' });
+  const labRequests = [];
+  lab.on('pageerror', (e) => errors.push(e.message));
+  lab.on('request', (req) => labRequests.push([req.method(), req.url()]));
+  const address = 'http://127.0.0.1:' + server.address().port + '/mrx/';
+  await lab.goto(address + 'lab/?case=1');
+  await lab.getByText('Falbridge', { exact: true }).waitFor();
+  assert.equal(await lab.locator('#meter button').count(), 12);
+  assert.equal(await lab.locator('#scores tr').count(), 4);
+  await lab.locator('#v2').click();
+  assert.equal(await lab.locator('#answer').innerText(), 'Norhaven');
+  assert.equal(lab.url(), address + 'lab/?case=2');
+  await lab.locator('#question').selectOption('2');
+  assert.match(await lab.locator('#grade').innerText(), /Eric Moss/);
+  await lab.locator('#compare').click();
+  assert.equal(await lab.locator('dialog .comparison').count(), 2);
+  await lab.keyboard.press('Escape');
+  await lab.locator('#evidence').click();
+  assert.ok(await lab.locator('dialog .comparison').count());
+  await lab.locator('#close').click();
+  await lab.locator('#doc').selectOption({ index: 2 });
+  await lab.locator('#next').click();
+  await lab.locator('#meter button').first().click();
+  await lab.locator('dialog .lit').waitFor();
+  await lab.locator('#close').click();
+  await lab.screenshot({ path: 'artifacts/lab.png', fullPage: true });
+  assert.ok(labRequests.every(([method, url]) => method === 'GET' && url.startsWith(address)));
+  for (const width of [375, 390, 768, 1024]) {
+    await lab.setViewportSize({ width, height: 840 });
+    assert.ok(
+      await lab.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      'Lab width ' + width,
+    );
+    assert.ok(
+      await lab.locator('.tableWrap').evaluate((el) => el.scrollWidth <= el.clientWidth),
+      'All score columns fit at ' + width,
+    );
+    if (width === 390) await lab.screenshot({ path: 'artifacts/lab-mobile.png', fullPage: true });
+  }
+  await lab.getByRole('link', { name: 'Route lab', exact: true }).click();
+  await lab.locator('#record-start').waitFor();
+  await lab.locator('#record-mode').selectOption('generate');
+  assert.equal(await lab.locator('.record-pair canvas').count(), 2);
+  await lab.close();
+  assert.deepEqual(errors, []);
+  console.log(
+    'PASS: static document replay, controls, evidence, responsive widths and route viewer',
+  );
   for (const width of [375, 390, 768]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/mrx/`);
@@ -240,6 +289,8 @@ try {
   assert.equal(await noJS.getByRole('heading', { name: /A team of minds/ }).count(), 1);
   assert.ok(await noJS.getByRole('link', { name: 'Read the docs', exact: true }).isVisible());
   assert.ok(await noJS.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await noJS.locator('header .lab-link').click();
+  assert.match(await noJS.locator('#scores').innerText(), /31\/40/);
   console.log('PASS: reduced motion, WebGL fallback, no-JavaScript content');
 } finally {
   await browser.close();

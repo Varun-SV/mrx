@@ -1,0 +1,6 @@
+# Install an appropriate PyTorch build for your device first.
+torch>=2.6
+transformers>=5.0,<6
+accelerate>=1.0
+# Required for the default 4-bit Llama checkpoint.
+bitsandbytes>=0.49
