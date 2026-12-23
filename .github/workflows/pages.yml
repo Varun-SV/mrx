@@ -40,9 +40,16 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - run: npm ci --prefix website
       - run: npm run build --prefix website
-      - name: Install browser for website checks
+      - name: Select browser for website checks
         working-directory: website
-        run: npx playwright install --with-deps chromium --only-shell
+        timeout-minutes: 3
+        run: |
+          if chrome="$(command -v google-chrome)"; then
+            echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
+            "$chrome" --version
+          else
+            npx playwright install --with-deps chromium --only-shell
+          fi
       - name: Check website behavior
         run: npm test --prefix website
       - name: Upload browser screenshots
