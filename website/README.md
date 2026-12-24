@@ -43,3 +43,7 @@ Open http://localhost:8080/. Tests serve the same build under `/mrx/`, matching 
 In repository Settings → Pages, set **Source: GitHub Actions**. The `MRX website` workflow builds and checks pull requests, then deploys main pushes or a manual workflow run. The production URL is https://varun-sv.github.io/mrx/.
 
 GitHub Pages must be enabled by someone with repository administration access. The workflow uses only `contents: read` for builds and `pages: write` plus `id-token: write` in the deployment job. Never add provider API keys to this website.
+
+## Prebuilt CLI
+
+The Pages workflow uses Node 24 to run `npm ci --ignore-scripts` at the repository root and `npm pack --silent --pack-destination website/dist` after the site build. It checks the compiled CLI and settings are present and serves that archive as `mrx.tgz`. The local site preview can test the copy buttons independently. The install link points to the public Pages build.

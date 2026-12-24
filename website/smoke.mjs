@@ -155,7 +155,7 @@ try {
   await page.getByRole('button', { name: 'Copy GitHub install command', exact: true }).click();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
-    'npm i -g github:Varun-SV/mrx',
+    'npm i -g https://varun-sv.github.io/mrx/mrx.tgz',
   );
   assert.deepEqual(errors, []);
   console.log(

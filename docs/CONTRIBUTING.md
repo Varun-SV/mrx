@@ -52,6 +52,6 @@ src/
 
 ## Install and release checks
 
-`npm ci` builds the CLI through the `prepare` script. This also creates the executable when installing the repository through Git. Run `npm run test:terminal` for the compiled CLI and keyboard tests. The native credential round trip is opt-in with `MRX_TEST_NATIVE_STORE=1` and uses a temporary credential.
+`npm ci` builds the CLI through the `prepare` script. GitHub Pages publishes a prebuilt CLI archive so global installation does not need to compile a Git checkout. Run `npm run test:terminal` for the compiled CLI and keyboard tests. The native credential round trip is opt-in with `MRX_TEST_NATIVE_STORE=1` and uses a temporary credential.
 
 The release workflow runs after successful CI on `main`. It checks the version, packs the CLI, installs the tarball and exercises configuration in a temporary directory. For [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/), the `mrx-ai` package uses GitHub Actions, owner `Varun-SV`, repository `mrx`, workflow `release.yml` and no environment name. Allow direct publishing. The workflow uses short-lived OIDC authentication and publishes with provenance.

@@ -4,10 +4,10 @@ MRX is a multi-model assistant. A **reasoner** prepares a conclusion or plan, an
 
 ## First session
 
-Use **MRX 0.2.0 or later**. If `mrx --version` shows an earlier version, the setup command is unavailable. Install the current GitHub build with Git and Node.js 22.12 or newer.
+Use **MRX 0.2.0 or later**. If `mrx --version` shows an earlier version, the setup command is unavailable. Install the prebuilt archive from GitHub Pages with Node.js 22.12 or newer.
 
 ```bash
-npm i -g github:Varun-SV/mrx
+npm i -g https://varun-sv.github.io/mrx/mrx.tgz
 mrx --version
 mrx setup
 mrx check --offline
