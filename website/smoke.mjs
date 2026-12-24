@@ -152,11 +152,18 @@ try {
     'Paused-motion simulation results remain visible',
   );
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.getByRole('button', { name: 'Copy GitHub install command', exact: true }).click();
-  assert.equal(
-    await page.evaluate(() => navigator.clipboard.readText()),
-    'npm i -g https://varun-sv.github.io/mrx/mrx.tgz',
-  );
+  const installCommand = 'npm install -g mrx-ai';
+  for (const name of [
+    'Copy npm install command',
+    'Copy global installation command',
+    'Copy install command',
+  ]) {
+    const installButton = page.getByRole('button', { name, exact: true });
+    assert.equal(await installButton.getAttribute('data-copy'), installCommand);
+    assert.ok((await installButton.innerText()).includes(installCommand));
+  }
+  await page.getByRole('button', { name: 'Copy npm install command', exact: true }).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), installCommand);
   assert.deepEqual(errors, []);
   console.log(
     'PASS: three modes, replay, cancellation, keyboard tabs, roles, clipboard and motion',

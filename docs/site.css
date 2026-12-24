@@ -936,25 +936,6 @@ h2 em,
   -webkit-backdrop-filter: blur(10px);
   transition: border-color 0.3s;
 }
-.install-command[data-copy$='.tgz'] {
-  width: min(100%, 472px);
-  gap: 10px;
-  font-size: clamp(11px, 2.9vw, 12px);
-  padding-inline: clamp(10px, 3vw, 14px);
-  line-height: 1.55;
-}
-.install-command[data-copy$='.tgz'] > span:first-child {
-  min-width: 0;
-}
-.install-command .archive-url {
-  display: inline-block;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-.install-command[data-copy$='.tgz'] .copy-label {
-  flex-shrink: 0;
-  letter-spacing: 0;
-}
 .install-command:hover {
   border-color: rgba(69, 200, 219, 0.6);
 }

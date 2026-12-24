@@ -11,7 +11,7 @@
 
 [**Explore the interactive website →**](https://varun-sv.github.io/mrx/) · [Documentation](https://varun-sv.github.io/mrx/guide/)
 
-**Start in your terminal** · `npm i -g https://varun-sv.github.io/mrx/mrx.tgz` → `mrx setup` → `mrx chat`. Open the command palette with `Ctrl+K`. [Terminal guide](docs/TERMINAL.md) · [Settings and API keys](docs/CONFIGURATION.md)
+**Start in your terminal** · `npm install -g mrx-ai` → `mrx setup` → `mrx chat`. Open the command palette with `Ctrl+K`. [Terminal guide](docs/TERMINAL.md) · [Settings and API keys](docs/CONFIGURATION.md)
 
 **Research preview** · [Explore recorded transfers](https://varun-sv.github.io/mrx/lab/) · [Run the document lab locally](research/documents/README.md).
 Open a file or paste text, then ask questions in your own words. Qwen2.5 Base reads once.
@@ -33,10 +33,10 @@ All three experiments run separately from the standard MRX modes.
 
 ## Quick Start
 
-The terminal settings editor requires **MRX 0.2.0 or newer**. Use Node.js 22.12+ to install the prebuilt CLI directly from the project’s GitHub Pages site.
+Install [MRX from npm](https://www.npmjs.com/package/mrx-ai) with Node.js 22.12 or newer. The terminal settings editor requires **MRX 0.2.0 or newer**.
 
 ```bash
-npm i -g https://varun-sv.github.io/mrx/mrx.tgz
+npm install -g mrx-ai
 mrx --version
 mrx setup
 mrx check --offline
@@ -49,23 +49,20 @@ You can skip setup if Ollama is running with both default models installed. Pull
 
 ---
 
-## Installation
+## Other ways to run MRX
 
-### npm registry
+### One question with npx
 
-Check the published version before installing. If it is older than 0.2.0, use the GitHub Pages command above for setup and in-chat configuration.
-
-```bash
-npm view mrx-ai version
-```
-
-```bash
-npm install -g mrx-ai
-```
-
-### One-shot via npx (registry version)
 ```bash
 npx mrx-ai ask "what is the capital of France?"
+```
+
+### GitHub Pages build
+
+To try the build from the latest successful Pages deployment, use the command below. It can include changes ahead of the npm release.
+
+```bash
+npm i -g https://varun-sv.github.io/mrx/mrx.tgz
 ```
 
 ### Local development

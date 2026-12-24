@@ -46,4 +46,4 @@ GitHub Pages must be enabled by someone with repository administration access. T
 
 ## Prebuilt CLI
 
-The Pages workflow uses Node 24 to run `npm ci --ignore-scripts` at the repository root and `npm pack --silent --pack-destination website/dist` after the site build. It checks the compiled CLI and settings are present and serves that archive as `mrx.tgz`. The local site preview can test the copy buttons independently. The install link points to the public Pages build.
+The Pages workflow uses Node 24 to run `npm ci --ignore-scripts` at the repository root and `npm pack --silent --pack-destination website/dist` after the site build. It checks the compiled CLI and settings are present and serves that archive as `mrx.tgz`. The main install buttons copy `npm install -g mrx-ai` for the published release. The repository README also lists the Pages archive for people who want to try the latest deployed build.

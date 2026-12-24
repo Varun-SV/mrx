@@ -4,10 +4,10 @@ MRX is a multi-model assistant. A **reasoner** prepares a conclusion or plan, an
 
 ## First session
 
-Use **MRX 0.2.0 or later**. If `mrx --version` shows an earlier version, the setup command is unavailable. Install the prebuilt archive from GitHub Pages with Node.js 22.12 or newer.
+Use Node.js 22.12 or newer. Install or update [MRX from npm](https://www.npmjs.com/package/mrx-ai) and check that `mrx --version` reports **0.2.0 or later** before starting setup.
 
 ```bash
-npm i -g https://varun-sv.github.io/mrx/mrx.tgz
+npm install -g mrx-ai
 mrx --version
 mrx setup
 mrx check --offline
