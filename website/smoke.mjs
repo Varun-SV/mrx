@@ -152,8 +152,11 @@ try {
     'Paused-motion simulation results remain visible',
   );
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.getByRole('button', { name: 'Copy npm install command', exact: true }).click();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'npm install -g mrx-ai');
+  await page.getByRole('button', { name: 'Copy GitHub install command', exact: true }).click();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    'npm i -g github:Varun-SV/mrx',
+  );
   assert.deepEqual(errors, []);
   console.log(
     'PASS: three modes, replay, cancellation, keyboard tabs, roles, clipboard and motion',

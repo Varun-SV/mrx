@@ -32,11 +32,11 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-          cache: 'npm'
+          package-manager-cache: false
 
       - name: Use package npm version
         run: npm install --global "$(node -p 'require("./package.json").packageManager')"
@@ -103,12 +103,16 @@ jobs:
 
           actual_version="$("$smoke_dir/node_modules/.bin/mrx" --version)"
           test "$actual_version" = "$EXPECTED_VERSION"
+          bin="$smoke_dir/node_modules/.bin/mrx"
+          "$bin" config set default_mode manual --config "$smoke_dir/test.yaml"
+          test "$("$bin" config get default_mode --config "$smoke_dir/test.yaml")" = manual
+          "$bin" check --offline --config "$smoke_dir/test.yaml"
           echo "package_file=$package_file" >> "$GITHUB_OUTPUT"
 
+      # npm authenticates this workflow with GitHub OIDC for the mrx-ai package.
       - name: Publish package
         if: steps.release_gate.outputs.should_publish == 'true'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
           PACKAGE_FILE: ${{ steps.package.outputs.package_file }}
           RELEASE_TAG: ${{ steps.release_gate.outputs.tag }}
         run: npm publish "$PACKAGE_FILE" --provenance --access public --tag "$RELEASE_TAG"

@@ -32,7 +32,7 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"tests/**/*.{ts,mjs}\" \"scripts/**/*.mjs\"",
     "release:check": "node scripts/check-release.mjs",
     "pack:check": "npm pack --dry-run",
-    "prepack": "npm run build"
+    "prepare": "npm run build"
   },
   "keywords": [
     "llm",

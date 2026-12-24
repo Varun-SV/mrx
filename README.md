@@ -11,7 +11,7 @@
 
 [**Explore the interactive website →**](https://varun-sv.github.io/mrx/) · [Documentation](https://varun-sv.github.io/mrx/guide/)
 
-**Start in your terminal** · `npm install -g mrx-ai` → `mrx setup` → `mrx chat`. Open the command palette with `Ctrl+K`. [Terminal guide](docs/TERMINAL.md) · [Settings and API keys](docs/CONFIGURATION.md)
+**Start in your terminal** · `npm i -g github:Varun-SV/mrx` → `mrx setup` → `mrx chat`. Open the command palette with `Ctrl+K`. [Terminal guide](docs/TERMINAL.md) · [Settings and API keys](docs/CONFIGURATION.md)
 
 **Research preview** · [Explore recorded transfers](https://varun-sv.github.io/mrx/lab/) · [Run the document lab locally](research/documents/README.md).
 Open a file or paste text, then ask questions in your own words. Qwen2.5 Base reads once.
@@ -33,8 +33,11 @@ All three experiments run separately from the standard MRX modes.
 
 ## Quick Start
 
+The terminal settings editor requires **MRX 0.2.0 or newer**. Install directly from this GitHub repository with Git and Node.js 22.12+ to get the current build.
+
 ```bash
-npm install -g mrx-ai
+npm i -g github:Varun-SV/mrx
+mrx --version
 mrx setup
 mrx check --offline
 mrx chat
@@ -48,12 +51,19 @@ You can skip setup if Ollama is running with both default models installed. Pull
 
 ## Installation
 
-### Global install (recommended)
+### npm registry
+
+Check the published version before installing. If it is older than 0.2.0, use the GitHub command above for setup and in-chat configuration.
+
+```bash
+npm view mrx-ai version
+```
+
 ```bash
 npm install -g mrx-ai
 ```
 
-### One-shot via npx (no install needed)
+### One-shot via npx (registry version)
 ```bash
 npx mrx-ai ask "what is the capital of France?"
 ```

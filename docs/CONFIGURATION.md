@@ -1,6 +1,6 @@
 # Configuration Reference
 
-Run `mrx setup` to configure every setting in the terminal. In `mrx chat`, use `/config` or **Ctrl+P**. **Tab** moves through roles, tools and display settings. **Ctrl+S** opens review. Press **Enter** there to save. The [terminal guide](TERMINAL.md) covers all shortcuts.
+Use [MRX 0.2.0 or newer](TERMINAL.md). Run `mrx setup` to configure every setting in the terminal. In `mrx chat`, use `/config` or **Ctrl+P**. **Tab** moves through roles, tools and display settings. **Ctrl+S** opens review. Press **Enter** there to save. The [terminal guide](TERMINAL.md) covers all shortcuts.
 
 ## Files and precedence
 

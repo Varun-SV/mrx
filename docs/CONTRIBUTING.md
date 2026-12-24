@@ -19,7 +19,7 @@ src/
 ├── providers/adapter.ts  Vercel AI SDK unified wrapper
 ├── tools/                Tool implementations
 ├── session/store.ts      SQLite session persistence
-├── config/               Config loading and validation
+├── config/               Terminal settings, validation, key storage and saves
 └── types/index.ts        Shared TypeScript interfaces
 ```
 
@@ -29,7 +29,7 @@ src/
 2. Add the provider name to `Provider` type in `src/types/index.ts`
 3. Add a case in `resolveModel()` in `src/providers/adapter.ts`
 4. Add the provider to the Zod enum in `src/config/schema.ts`
-5. Document in `docs/PROVIDERS.md`
+5. Register cloud credentials in `src/config/credentials.ts` and document setup in `docs/PROVIDERS.md`
 6. Add tests in `tests/unit/config.test.ts` (schema validation)
 
 ## Adding a New Tool
@@ -37,7 +37,7 @@ src/
 1. Create `src/tools/myTool.ts` implementing `ToolDefinition`
 2. Export it and register in `src/tools/registry.ts`
 3. Add a config key in `MrxConfig.tools` (`src/types/index.ts` + `src/config/schema.ts` + `src/config/defaults.ts`)
-4. Document in `docs/TOOLS.md`
+4. Add the toggle to `src/config/settings.ts` and document it in `docs/TOOLS.md`
 5. Add tests in `tests/unit/tools.test.ts`
 
 ## Adding a New Interaction Mode
@@ -46,6 +46,12 @@ src/
 2. Export the main entry function
 3. Add it to the `InteractionMode` type in `src/types/index.ts`
 4. Add a case in `orchestrate()` in `src/engine/orchestrator.ts`
-5. Add a schema entry in `src/config/schema.ts`
+5. Add a schema entry in `src/config/schema.ts` and a label in `src/config/settings.ts`
 6. Add integration tests in `tests/integration/myMode.test.ts`
 7. Document in `docs/MODES.md`
+
+## Install and release checks
+
+`npm ci` builds the CLI through the `prepare` script. This also creates the executable when installing the repository through Git. Run `npm run test:terminal` for the compiled CLI and keyboard tests. The native credential round trip is opt-in with `MRX_TEST_NATIVE_STORE=1` and uses a temporary credential.
+
+The release workflow runs after successful CI on `main`. It checks the version, packs the CLI, installs the tarball and exercises configuration in a temporary directory. For [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/), the `mrx-ai` package uses GitHub Actions, owner `Varun-SV`, repository `mrx`, workflow `release.yml` and no environment name. Allow direct publishing. The workflow uses short-lived OIDC authentication and publishes with provenance.
