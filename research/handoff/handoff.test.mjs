@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { decodePacket, run, verify } from './handoff.mjs';
-import { withFixture } from './provider.mjs';
+import { newestWins, withFixture } from './provider.mjs';
 
 test('a read-only Cascade run hands dated, scoped evidence to both MRX roles', async () => {
   const requests = [];
@@ -35,6 +35,50 @@ test('withholding the same three packets yields three abstentions', async () => 
   assert.deepEqual(
     timeline.map((entry) => entry.city),
     [null, null, null],
+  );
+});
+
+test('a reader that prefers the newest fact needs one prompt per date', async () => {
+  const read = (perDate) =>
+    withFixture((baseUrl) => run(baseUrl, { perDate }), undefined, newestWins);
+  // The shared prompt offers April's fact to February. The verifier stops the whole run.
+  await assert.rejects(read(false), /not supported by this snapshot/);
+  assert.deepEqual(
+    (await read(true)).timeline.map((entry) => entry.city),
+    [null, 'Dublin', 'Oslo'],
+  );
+});
+
+// The next two tests record a known limit. EviCortex's as_of selects by valid time and has
+// no known_at query, so what was recorded in April can still change February's capsule.
+// If either starts to fail because known_at arrived, update the expectation.
+test('separate prompts hide the April city but not the April expiry date', async () => {
+  const requests = [];
+  await withFixture(
+    (baseUrl) => run(baseUrl, { perDate: true }),
+    (body) => requests.push(JSON.stringify(body)),
+  );
+  assert.equal(requests.length, 6);
+  const february = requests.filter((body) => body.includes('2025-02-01T00:00:00Z'));
+  assert.equal(february.length, 2);
+  for (const body of february) {
+    assert.match(body, /Dublin/);
+    assert.doesNotMatch(body, /Oslo/);
+    assert.match(body, /valid_to[\\":]+2025-04-01/);
+  }
+});
+
+test('a correction recorded in April can answer February even with separate prompts', async () => {
+  const { timeline } = await withFixture((baseUrl) =>
+    run(baseUrl, { perDate: true, backdated: true }),
+  );
+  assert.deepEqual(
+    timeline.map(({ date, city, source }) => [date, city, source]),
+    [
+      ['2024-12-01', null, null],
+      ['2025-02-01', 'Oslo', 'brief/v2'],
+      ['2025-04-01', 'Oslo', 'brief/v2'],
+    ],
   );
 });
 

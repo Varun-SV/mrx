@@ -1,23 +1,32 @@
 """Serve one synthetic project through EviCortex's read-only MCP tools."""
 
+import sys
+
 from evicortex import ClaimInput, EviCortex, MemoryToolkit
 from evicortex.mcp import MCPServer
 
 
 def main() -> None:
     with EviCortex.open(":memory:") as memory:
-        def record(project, city, date, source, supersedes=None):
+        def record(project, city, date, source, supersedes=None, valid_from=None):
             return memory.remember(
                 namespace=project,
                 source=source,
                 content=f"The Lumen launch city is {city}.",
                 occurred_at=date,
                 recorded_at=date,
-                claims=[ClaimInput("Lumen", "launch_city", city, supersedes=supersedes)],
+                claims=[
+                    ClaimInput(
+                        "Lumen", "launch_city", city, valid_from=valid_from, supersedes=supersedes
+                    )
+                ],
             )
 
         original = record("lab/alpha", "Dublin", "2025-01-01", "brief/v1")
-        record("lab/alpha", "Oslo", "2025-04-01", "brief/v2", original.claims[0].id)
+        # Either way, nobody hears about Oslo before 1 April. When backdated, the April
+        # record says the launch had already moved in mid-January.
+        moved = "2025-01-15" if "--backdated" in sys.argv[1:] else None
+        record("lab/alpha", "Oslo", "2025-04-01", "brief/v2", original.claims[0].id, moved)
         # Same question, different project. This must never reach either MRX role.
         record("lab/beta", "Tokyo", "2024-11-01", "other/brief")
 

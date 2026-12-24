@@ -89,7 +89,7 @@ async function readTimeline(snapshots, baseUrl) {
     .parse(JSON.parse(result.finalResponse));
 }
 
-export async function run(baseUrl, { withhold = false } = {}) {
+export async function run(baseUrl, { withhold = false, perDate = false, backdated = false } = {}) {
   const client = new McpClient({ trustedServers: ['fixture'] });
   async function call(tool, args) {
     const text = await client.callTool('fixture', tool, args);
@@ -123,10 +123,10 @@ export async function run(baseUrl, { withhold = false } = {}) {
       }
       // Completion order can differ from the question order.
       const ordered = lookups.map((task) => packets.get(task.id));
-      const replies = await readTimeline(
-        ordered.map((item) => item.snapshot),
-        baseUrl,
-      );
+      const snapshots = ordered.map((item) => item.snapshot);
+      const prompts = perDate ? snapshots.map((snapshot) => [snapshot]) : [snapshots];
+      const replies = [];
+      for (const prompt of prompts) replies.push(...(await readTimeline(prompt, baseUrl)));
       return Promise.all(
         ordered.map(async ({ snapshot, tokens }, index) => ({
           date: snapshot.as_of.slice(0, 10),
@@ -141,13 +141,21 @@ export async function run(baseUrl, { withhold = false } = {}) {
     await client.connect({
       name: 'fixture',
       command: process.env.PYTHON || 'python',
-      args: [fileURLToPath(new URL('./memory.py', import.meta.url))],
+      args: [
+        fileURLToPath(new URL('./memory.py', import.meta.url)),
+        ...(backdated ? ['--backdated'] : []),
+      ],
     });
     if (client.getToolDefinitions().some((tool) => tool.name.endsWith('::memory_remember'))) {
       throw new Error('Expected a read-only EviCortex server');
     }
     const { waves, results } = await scheduler.run();
-    return { evidence: withhold ? 'withheld' : 'dated', waves, timeline: results.get('timeline') };
+    return {
+      evidence: withhold ? 'withheld' : 'dated',
+      prompts: perDate ? 'per date' : 'shared',
+      waves,
+      timeline: results.get('timeline'),
+    };
   } finally {
     await client.disconnectAll();
   }

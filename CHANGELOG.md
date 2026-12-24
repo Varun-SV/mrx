@@ -11,7 +11,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Raised the minimum supported runtime from Node.js 20 to Node.js 22.12
 
 ### Added
-- Optional evidence handoff lab for testing dated citations across Cascade AI, EviCortex and MRX (`npm run handoff` after the [lab setup](research/handoff/README.md))
+- Optional evidence handoff lab for testing dated citations across Cascade AI, EviCortex and MRX (`npm run handoff` after the [lab setup](research/handoff/README.md)), with options for one prompt per date and a backdated correction
 - Local document handoff lab with Qwen2.5 cache transfer, free-form questions, live attention measurements, evidence checks and a paired benchmark (`npm run documents` from a source checkout)
 - Live neural handoff lab with reusable route states, streamed predictions, a map swap test and saved benchmark results (`npm run routes` from a source checkout)
 - Local neural handoff research prototype with a streaming console, frozen model pairs, and controlled benchmarks (`npm run latent` from a source checkout)
