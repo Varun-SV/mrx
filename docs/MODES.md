@@ -1,6 +1,8 @@
 # Interaction Modes
 
-mrx supports three interaction modes. Switch at any time with `--mode` or `Ctrl+M` in the TUI.
+Pick a default with `mrx setup` or `mrx config set default_mode manual`. Both `ask` and `chat` honor the saved setting. Override it with `--mode`, or open `/mode` with **Ctrl+O** during chat. Press **Ctrl+R** to expand the model's returned role output. The [terminal guide](TERMINAL.md) covers all shortcuts.
+
+These three modes exchange text. The neural handoff experiments are separate, opt-in research tools.
 
 ---
 

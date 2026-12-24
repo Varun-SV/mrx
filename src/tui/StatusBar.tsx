@@ -1,67 +1,62 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Text } from 'ink';
-import type { MrxConfig, InteractionMode } from '../types/index.js';
+import { Brand, cyan, gold, green, clean } from './common.js';
+import { modeNames, roleNames } from '../config/settings.js';
+import type { InteractionMode, MrxConfig, StreamChunk } from '../types/index.js';
 
-interface StatusBarProps {
-  mode: InteractionMode;
+type Props = {
   config: MrxConfig;
-  isLoading: boolean;
-}
-
-const MODE_LABELS: Record<InteractionMode, string> = {
-  think_then_answer: 'think-then-answer',
-  planner_executor: 'planner-executor',
-  manual: 'manual',
+  mode: InteractionMode;
+  width: number;
+  busy?: StreamChunk;
+  started: number;
+  scope: string;
 };
-
-const MODE_DESCRIPTIONS: Record<InteractionMode, string> = {
-  think_then_answer: 'reasoner thinks, executor answers',
-  planner_executor: 'reasoner plans steps, executor runs each',
-  manual: 'route with @reasoner / @executor / @tool_caller',
-};
-
-const SPINNER_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
-
-const StatusBar: React.FC<StatusBarProps> = ({ mode, config, isLoading }) => {
-  const [spinnerIdx, setSpinnerIdx] = useState(0);
-
+export default function StatusBar({ config, mode, width, busy, started, scope }: Props) {
+  const [tick, set] = useState(0);
   useEffect(() => {
-    if (!isLoading) return;
-    const interval = setInterval(() => {
-      setSpinnerIdx((prev) => (prev + 1) % SPINNER_FRAMES.length);
-    }, 80);
-    return () => clearInterval(interval);
-  }, [isLoading]);
-
-  const reasoner = config.models.reasoner;
-  const executor = config.models.executor;
-
+    if (!started) return;
+    const timer = setInterval(() => set((t) => t + 1), 130);
+    return () => clearInterval(timer);
+  }, [started]);
+  const line = mode === 'manual' ? '@reasoner  /  @executor  /  @tool_caller' : null;
+  const { reasoner, executor } = config.models;
   return (
-    <Box borderStyle="single" paddingX={1} flexDirection="column">
-      <Box>
-        <Text bold>mrx</Text>
-        <Text dimColor> │ </Text>
-        <Text color="#45C8DB">{MODE_LABELS[mode]}</Text>
-        <Text dimColor> │ </Text>
-        <Text dimColor color="#45C8DB">{'reasoner: '}</Text>
-        <Text color="#45C8DB">
-          {reasoner.provider}/{reasoner.model}
-        </Text>
-        <Text dimColor> │ </Text>
-        <Text dimColor color="#5BD68A">{'executor: '}</Text>
-        <Text color="#5BD68A">
-          {executor.provider}/{executor.model}
-        </Text>
-        {isLoading && (
+    <Box flexDirection="column">
+      <Brand
+        section={modeNames[mode]}
+        detail={
+          width > 51
+            ? scope + ' · ' + (config.session_memory ? 'History on' : 'History off')
+            : undefined
+        }
+      />
+      <Text wrap="truncate-middle">
+        {busy ? (
           <>
-            <Text dimColor> │ </Text>
-            <Text color="#E5B567">{SPINNER_FRAMES[spinnerIdx]}</Text>
+            <Text color={cyan}>
+              {'⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'[tick % 10]} {busy.role && roleNames[busy.role]}
+            </Text>
+            <Text> {busy.content}</Text>
+            <Text dimColor> {((Date.now() - started) / 1000).toFixed(1)}s</Text>
+          </>
+        ) : line ? (
+          <Text color={gold}>{line}</Text>
+        ) : (
+          <>
+            <Text color={cyan}>
+              {width > 58 ? 'Reasoner  ' : ''}
+              {clean(reasoner.model)}
+            </Text>
+            <Text dimColor> → </Text>
+            <Text color={green}>
+              {width > 58 ? 'Executor  ' : ''}
+              {clean(executor.model)}
+            </Text>
           </>
         )}
-      </Box>
-      <Text dimColor italic>{MODE_DESCRIPTIONS[mode]}</Text>
+      </Text>
+      <Text dimColor>{'─'.repeat(width)}</Text>
     </Box>
   );
-};
-
-export default StatusBar;
+}

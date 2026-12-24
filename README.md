@@ -1,6 +1,6 @@
-# mrx — Multi-Role Model Orchestration CLI
+# MRX — a multi-model terminal assistant
 
-> Assign different LLMs to different roles (reasoner / executor / tool caller) in a single interactive session.
+> Choose a reasoner, executor and optional tool caller. Standard chat passes text between roles. The opt-in research labs explore neural state transfer.
 
 [![npm version](https://img.shields.io/npm/v/mrx-ai)](https://www.npmjs.com/package/mrx-ai)
 [![CI](https://github.com/Varun-SV/mrx/actions/workflows/ci.yml/badge.svg)](https://github.com/Varun-SV/mrx/actions/workflows/ci.yml)
@@ -10,6 +10,8 @@
 ---
 
 [**Explore the interactive website →**](https://varun-sv.github.io/mrx/) · [Documentation](https://varun-sv.github.io/mrx/guide/)
+
+**Start in your terminal** · `npm install -g mrx-ai` → `mrx setup` → `mrx chat`. Open the command palette with `Ctrl+K`. [Terminal guide](docs/TERMINAL.md) · [Settings and API keys](docs/CONFIGURATION.md)
 
 **Research preview** · [Explore recorded transfers](https://varun-sv.github.io/mrx/lab/) · [Run the document lab locally](research/documents/README.md).
 Open a file or paste text, then ask questions in your own words. Qwen2.5 Base reads once.
@@ -33,10 +35,14 @@ All three experiments run separately from the standard MRX modes.
 
 ```bash
 npm install -g mrx-ai
-mrx ask "explain recursion"
+mrx setup
+mrx check --offline
+mrx chat
 ```
 
-No config required — defaults to Ollama with `qwen3:8b` (reasoner) and `llama3.1:8b` (executor). Make sure `ollama` is running locally.
+Choose user-wide or project settings, select providers and enter the exact model IDs. Press `Ctrl+S` to review and `Enter` to save. For one answer, run `mrx ask "explain recursion"`.
+
+You can skip setup if Ollama is running with both default models installed. Pull them with `ollama pull qwen3:8b` and `ollama pull llama3.1:8b`. Cloud providers work independently of Ollama.
 
 ---
 
@@ -64,7 +70,20 @@ npm run dev -- ask "hello"
 
 ## Configuration
 
-Create `mrx.config.yaml` in your working directory (or `~/.mrx/mrx.config.yaml` for global defaults):
+Run `mrx setup` or `mrx config` to edit every setting. In chat, type `/config` or press `Ctrl+P`. Review changes before saving. The next prompt uses the saved settings.
+
+For scripts, choose a scope explicitly or edit the active file. A project file takes precedence over the user-wide file. Each is a complete configuration.
+
+```bash
+mrx config path
+mrx config set default_mode manual --project
+mrx config set models.executor.model llama3.1:8b --project
+mrx config get default_mode
+mrx config show --json
+mrx check --offline
+```
+
+You can also edit `./mrx.config.yaml` or `~/.mrx/mrx.config.yaml` directly. Here's a mixed local and cloud example.
 
 ```yaml
 # mrx.config.yaml
@@ -118,7 +137,7 @@ See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) for every config option.
 | **LM Studio** | _(none)_ | Start server in LM Studio app |
 | **OpenRouter** | `OPENROUTER_API_KEY` | [openrouter.ai/keys](https://openrouter.ai/keys) |
 
-Set env vars in your shell profile or pass `apiKey` directly in the config file (redact before committing).
+For cloud roles, choose **API key** in setup. MRX masks input and recommends Windows Credential Manager, macOS Keychain or Linux Secret Service. Environment variables work too. Plaintext YAML requires an explicit confirmation in setup. Never commit API keys or pass them as command arguments.
 
 See [docs/PROVIDERS.md](docs/PROVIDERS.md) for detailed provider setup.
 
@@ -127,7 +146,7 @@ See [docs/PROVIDERS.md](docs/PROVIDERS.md) for detailed provider setup.
 ## Interaction Modes
 
 ### `think_then_answer` (default)
-The **reasoner** model thinks through the problem internally (`<thinking>` tags). The **executor** then produces the user-facing response using the reasoning as context.
+The **reasoner** writes a conclusion. MRX hands that text to the **executor**, which writes the user-facing answer.
 
 ```bash
 mrx ask "design a REST API for a todo app" --mode think_then_answer
@@ -148,7 +167,7 @@ Best for: multi-step tasks, code generation, tasks with clear sub-problems.
 You choose the model by prefixing your message with `@reasoner`, `@executor`, or `@tool_caller`. No prefix routes to `@executor`.
 
 ```bash
-mrx chat  # then type: @reasoner what's the best architecture for X?
+mrx chat --mode manual  # then type: @reasoner what's the best architecture for X?
 ```
 
 Best for: power users who want explicit control over routing. Manual mode currently selects the model but does not dispatch tools; tool execution is wired to `planner_executor`.
@@ -161,16 +180,22 @@ See [docs/MODES.md](docs/MODES.md) for ASCII flow diagrams and more examples.
 
 | Command | Description |
 |---|---|
+| `mrx setup` / `mrx config` | Guided terminal settings with review and save |
+| `mrx config keys` | List settings, types and choices |
+| `mrx config path` / `show` / `get <path>` | Find the file or inspect masked settings |
+| `mrx config set <path> <value>` / `unset <path>` | Save a value or remove an optional setting |
+| `mrx config key <role> --stdin` | Pipe a secret into the OS store |
 | `mrx ask <prompt>` | One-shot: send a prompt, print the response |
 | `mrx chat` | Start an interactive TUI session |
 | `mrx sessions` | List saved sessions |
-| `mrx check` | Validate config file |
+| `mrx check --offline` | Validate settings locally |
+| `mrx check` | Send a small test request to each configured role. Provider charges may apply. |
 
 ### `mrx ask` flags
 
 | Flag | Default | Description |
 |---|---|---|
-| `-m, --mode <mode>` | `think_then_answer` | Interaction mode |
+| `-m, --mode <mode>` | Saved `default_mode` | Override for this request |
 | `-c, --config <path>` | auto-detect | Path to config file |
 | `--show-reasoning` | off | Print the reasoning trace |
 
@@ -180,7 +205,7 @@ See [docs/MODES.md](docs/MODES.md) for ASCII flow diagrams and more examples.
 |---|---|
 | `-m, --mode <mode>` | Starting interaction mode |
 | `-c, --config <path>` | Path to config file |
-| `-s, --session <id>` | Resume a session by ID |
+| `-s, --session <id>` | Resume by ID or its unique 8-character prefix |
 
 ---
 
@@ -189,8 +214,14 @@ See [docs/MODES.md](docs/MODES.md) for ASCII flow diagrams and more examples.
 | Key | Action |
 |---|---|
 | `Enter` | Send message |
-| `Ctrl+M` | Cycle interaction mode |
-| `Ctrl+R` | Toggle show reasoning |
+| `Ctrl+K` / `/` | Search commands / see suggestions |
+| `Ctrl+P` / `/config` | Edit settings without leaving chat |
+| `Ctrl+O` / `/mode` | Choose a mode for this chat |
+| `Ctrl+R` / `/activity` | Expand or collapse role output |
+| `Ctrl+J` | Insert a newline |
+| `Ctrl+N` / `Ctrl+L` | New chat / browse saved sessions |
+| `PgUp` / `PgDn` | Scroll responses |
+| `Esc` | Stop generation or close a panel |
 | `Ctrl+C` | Quit |
 
 ---
@@ -213,7 +244,7 @@ See [docs/TOOLS.md](docs/TOOLS.md) for full tool documentation.
 
 ## Session History
 
-Enable persistent conversation history in your config:
+Enable persistent conversation history with `mrx config set session_memory true` or the following YAML.
 
 ```yaml
 session_memory: true
@@ -233,7 +264,7 @@ mrx chat --session a1b2c3d4
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, branch conventions, and how to submit a PR.
+See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for development setup, branch conventions, and how to submit a PR.
 
 ---
 

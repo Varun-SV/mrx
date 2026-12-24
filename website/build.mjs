@@ -48,6 +48,7 @@ await cp(
 );
 const pages = [
   ['index', 'Getting started', 'README.md'],
+  ['terminal', 'Terminal guide', 'docs/TERMINAL.md'],
   ['configuration', 'Configuration', 'docs/CONFIGURATION.md'],
   ['modes', 'Interaction modes', 'docs/MODES.md'],
   ['transfer', 'Digit handoff', 'research/latent/README.md'],

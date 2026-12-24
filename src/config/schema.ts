@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const ProviderSchema = z.enum([
+export const ProviderSchema = z.enum([
   'openai',
   'anthropic',
   'google',
@@ -9,19 +9,24 @@ const ProviderSchema = z.enum([
   'openrouter',
 ]);
 
-const ModelConfigSchema = z.object({
-  provider: ProviderSchema,
-  model: z.string().min(1),
-  baseUrl: z.string().url().optional(),
-  apiKey: z.string().optional(),
-  temperature: z.number().min(0).max(2).optional(),
-  maxTokens: z.number().int().positive().optional(),
-});
+const ModelConfigSchema = z
+  .object({
+    provider: ProviderSchema,
+    model: z.string().trim().min(1),
+    baseUrl: z.string().url().optional(),
+    apiKey: z.string().optional(),
+    keychainId: z.string().uuid().optional(),
+    temperature: z.number().min(0).max(2).optional(),
+    maxTokens: z.number().int().positive().optional(),
+  })
+  .refine((m) => m.apiKey === undefined || m.keychainId === undefined, {
+    message: 'Choose one credential source for this role.',
+  });
 
 export const MrxConfigSchema = z.object({
   default_mode: z.enum(['planner_executor', 'think_then_answer', 'manual']),
   session_memory: z.boolean(),
-  session_db_path: z.string().optional(),
+  session_db_path: z.string().trim().min(1).optional(),
   models: z.object({
     reasoner: ModelConfigSchema,
     executor: ModelConfigSchema,

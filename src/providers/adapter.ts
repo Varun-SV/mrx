@@ -1,3 +1,4 @@
+import { resolveApiKey } from '../config/credentials.js';
 import { createOpenAI } from '@ai-sdk/openai';
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
@@ -8,27 +9,15 @@ import type { ModelConfig, ToolDefinition, ToolCall, ToolResult } from '../types
 function resolveModel(config: ModelConfig) {
   switch (config.provider) {
     case 'openai': {
-      const key = config.apiKey ?? process.env.OPENAI_API_KEY;
-      if (!key)
-        throw new Error(
-          'OpenAI API key not found. Set OPENAI_API_KEY env var or apiKey in config.',
-        );
+      const key = resolveApiKey(config);
       return createOpenAI({ apiKey: key })(config.model);
     }
     case 'anthropic': {
-      const key = config.apiKey ?? process.env.ANTHROPIC_API_KEY;
-      if (!key)
-        throw new Error(
-          'Anthropic API key not found. Set ANTHROPIC_API_KEY env var or apiKey in config.',
-        );
+      const key = resolveApiKey(config);
       return createAnthropic({ apiKey: key })(config.model);
     }
     case 'google': {
-      const key = config.apiKey ?? process.env.GOOGLE_API_KEY;
-      if (!key)
-        throw new Error(
-          'Google API key not found. Set GOOGLE_API_KEY env var or apiKey in config.',
-        );
+      const key = resolveApiKey(config);
       return createGoogleGenerativeAI({ apiKey: key })(config.model);
     }
     case 'ollama':
@@ -41,11 +30,7 @@ function resolveModel(config: ModelConfig) {
         apiKey: 'lm-studio',
       })(config.model);
     case 'openrouter': {
-      const key = config.apiKey ?? process.env.OPENROUTER_API_KEY;
-      if (!key)
-        throw new Error(
-          'OpenRouter API key not found. Set OPENROUTER_API_KEY env var or apiKey in config.',
-        );
+      const key = resolveApiKey(config);
       return createOpenAI({
         baseURL: 'https://openrouter.ai/api/v1',
         apiKey: key,
@@ -75,6 +60,7 @@ export interface GenerateOptions {
   messages: CoreMessage[];
   tools?: ToolDefinition[];
   system?: string;
+  abortSignal?: AbortSignal;
 }
 
 export interface GenerateResult {
@@ -93,9 +79,11 @@ export interface StreamOptions extends GenerateOptions {
  * Enables multi-step tool execution automatically when tools are provided.
  */
 export async function generate(options: GenerateOptions): Promise<GenerateResult> {
+  options.abortSignal?.throwIfAborted();
   const model = resolveModel(options.modelConfig);
   const sdkResult = await generateText({
     model,
+    abortSignal: options.abortSignal,
     messages: options.messages,
     system: options.system,
     tools: options.tools ? toAiSdkTools(options.tools) : undefined,
@@ -125,9 +113,11 @@ export async function generate(options: GenerateOptions): Promise<GenerateResult
  * Streaming generation. Calls onChunk for each token and onFinish when done.
  */
 export async function stream(options: StreamOptions): Promise<string> {
+  options.abortSignal?.throwIfAborted();
   const model = resolveModel(options.modelConfig);
   const result = await streamText({
     model,
+    abortSignal: options.abortSignal,
     messages: options.messages,
     system: options.system,
     tools: options.tools ? toAiSdkTools(options.tools) : undefined,

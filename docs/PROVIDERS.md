@@ -1,6 +1,10 @@
 # Provider Setup
 
-mrx supports six providers via the Vercel AI SDK. Each provider can be configured per-role.
+Choose a provider independently for each role in `mrx setup` or `/config` in chat. Enter an exact model ID available on your server or account. The snippets below show example roles within a complete file.
+
+For cloud providers, select **API key** and enter the key in the masked prompt. MRX can save it in Windows Credential Manager, macOS Keychain or Linux Secret Service. You can also select environment lookup. See [API key storage and rotation](CONFIGURATION.md) before moving a configuration to another computer.
+
+Run `mrx check --offline` to validate the file. Run `mrx check` to contact each role's provider. Requests may incur charges.
 
 ---
 
@@ -23,8 +27,8 @@ ollama pull llama3.1:8b     # good executor
 models:
   reasoner:
     provider: ollama
-    model: qwen3:14b
-    baseUrl: http://localhost:11434  # optional, this is the default
+    model: qwen3:8b
+    baseUrl: http://localhost:11434/api  # optional, this is the default
 ```
 
 **Known limitations:** Requires Ollama to be running locally. Tool calling support varies by model.
@@ -35,9 +39,7 @@ models:
 
 **Setup:** Get an API key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
 
-```bash
-export OPENAI_API_KEY=sk-...
-```
+The environment variable is `OPENAI_API_KEY`.
 
 **Config:**
 ```yaml
@@ -45,7 +47,6 @@ models:
   executor:
     provider: openai
     model: gpt-4o-mini
-    # apiKey: sk-...  # override env var
 ```
 
 **Supported models:** `gpt-4o`, `gpt-4o-mini`, `gpt-4-turbo`, `o1-mini`, `o1-preview`, and all other OpenAI chat models.
@@ -56,9 +57,7 @@ models:
 
 **Setup:** Get an API key at [console.anthropic.com](https://console.anthropic.com)
 
-```bash
-export ANTHROPIC_API_KEY=sk-ant-...
-```
+The environment variable is `ANTHROPIC_API_KEY`.
 
 **Config:**
 ```yaml
@@ -76,9 +75,7 @@ models:
 
 **Setup:** Get an API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
 
-```bash
-export GOOGLE_API_KEY=AIza...
-```
+The environment variable is `GOOGLE_API_KEY`.
 
 **Config:**
 ```yaml
@@ -121,9 +118,7 @@ models:
 
 **Setup:** Get an API key at [openrouter.ai/keys](https://openrouter.ai/keys)
 
-```bash
-export OPENROUTER_API_KEY=sk-or-...
-```
+The environment variable is `OPENROUTER_API_KEY`.
 
 **Config:**
 ```yaml

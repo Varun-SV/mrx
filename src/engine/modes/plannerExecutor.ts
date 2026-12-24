@@ -74,6 +74,7 @@ export async function plannerExecutor(
   history: Message[],
   config: MrxConfig,
   onStream?: (chunk: StreamChunk) => void,
+  abortSignal?: AbortSignal,
 ): Promise<OrchestrationResult> {
   const reasonerModel = resolveModelForRole('reasoner', config);
   const executorModel = resolveModelForRole('executor', config);
@@ -85,9 +86,16 @@ export async function plannerExecutor(
   ];
 
   // Step 1: Generate plan
+  onStream?.({
+    type: 'activity',
+    role: 'reasoner',
+    model: reasonerModel.model,
+    content: 'Planning steps',
+  });
   let planText: string;
   try {
     const result = await generate({
+      abortSignal,
       modelConfig: reasonerModel,
       messages: baseMessages,
       system: PLANNER_SYSTEM,
@@ -113,6 +121,13 @@ export async function plannerExecutor(
   const waves = groupStepsIntoWaves(steps);
 
   for (const wave of waves) {
+    abortSignal?.throwIfAborted();
+    onStream?.({
+      type: 'activity',
+      role: 'executor',
+      model: executorModel.model,
+      content: 'Executing steps ' + wave.map((i) => i + 1).join(', ') + ' of ' + steps.length,
+    });
     const wavePromises = wave.map(async (i) => {
       const step = steps[i];
       const priorContext = stepResults
@@ -137,6 +152,7 @@ export async function plannerExecutor(
       let stepToolResults: ToolResult[] = [];
       try {
         const result = await generate({
+          abortSignal,
           modelConfig: executorModel,
           messages: stepMessages,
           tools,
@@ -164,6 +180,13 @@ export async function plannerExecutor(
     await Promise.all(wavePromises);
   }
 
+  abortSignal?.throwIfAborted();
+  onStream?.({
+    type: 'activity',
+    role: 'executor',
+    model: executorModel.model,
+    content: 'Synthesizing the answer',
+  });
   // Step 3: Synthesize
   const synthesisSystem = `Given the following step results for the user's query, produce a final cohesive answer.\n\nUser query: ${userMessage}`;
   const synthesisMessages: CoreMessage[] = [
@@ -176,6 +199,7 @@ export async function plannerExecutor(
   let finalResponse: string;
   try {
     const result = await generate({
+      abortSignal,
       modelConfig: executorModel,
       messages: synthesisMessages,
       system: synthesisSystem,

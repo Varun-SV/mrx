@@ -674,7 +674,8 @@ html:not(.js) .fallback {
   font-size: 15px;
 }
 @media (max-width: 1100px) {
-  .nav, .nav-actions {
+  .nav,
+  .nav-actions {
     gap: 16px;
   }
   .github-link span {
@@ -1654,12 +1655,52 @@ h2 em,
   color: var(--muted);
   font-size: 14px;
 }
+.terminal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+}
+.terminal-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.terminal-switch button {
+  padding: 14px 0;
+  font: 500 13px var(--mono);
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.terminal-switch button:hover,
+.terminal-switch button[aria-pressed='true'] {
+  color: var(--cyan);
+  background: rgba(69, 200, 219, 0.06);
+  border-color: var(--cyan);
+}
+.config-code .install-command {
+  width: 100%;
+  margin-top: 0;
+  gap: 12px;
+  padding: 16px clamp(14px, 2vw, 28px);
+  font-size: clamp(11px, 1.5vw, 14px);
+}
 .config-code pre {
   margin: 0;
   padding: 26px 28px;
-  font: 13.5px/1.85 var(--mono);
+  font: clamp(11px, 1.1vw, 13.5px)/1.85 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--fg-2);
   overflow-x: auto;
+}
+.config-code .syntax-comment {
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .config-code pre,
+  .config-code .code-note {
+    padding: 16px 14px;
+  }
 }
 .syntax-comment {
   color: var(--faint);
@@ -2039,7 +2080,8 @@ footer nav {
   border-bottom: 1px solid #26343f;
   font-size: 13px;
 }
-.record-controls span, .record-pair span {
+.record-controls span,
+.record-pair span {
   font: 11px var(--mono);
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -2094,11 +2136,23 @@ footer nav {
   border-top: 1px solid #26343f;
 }
 @media (max-width: 650px) {
-  .record-controls span { width: 100%; }
-  .record-controls { gap: 8px; padding: 12px; }
-  .record-controls select { margin-left: 0; display: block; }
-  .record-pair canvas { height: 148px; }
-  .record-pair small { font-size: 11px; }
+  .record-controls span {
+    width: 100%;
+  }
+  .record-controls {
+    gap: 8px;
+    padding: 12px;
+  }
+  .record-controls select {
+    margin-left: 0;
+    display: block;
+  }
+  .record-pair canvas {
+    height: 148px;
+  }
+  .record-pair small {
+    font-size: 11px;
+  }
 }
 .guide-back {
   font: 10px var(--mono);

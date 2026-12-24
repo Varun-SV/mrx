@@ -73,6 +73,14 @@ export class SessionStore {
 
   /** Load all messages for a session */
   getSession(sessionId: string): Session | null {
+    if (/^[a-f0-9]{8,32}$/i.test(sessionId)) {
+      const matches = this.db
+        .prepare('SELECT id FROM sessions WHERE id LIKE ? LIMIT 2')
+        .all(sessionId + '%') as Array<{ id: string }>;
+      if (matches.length > 1) throw new Error('Ambiguous session ID. Choose from /sessions.');
+      if (!matches.length) return null;
+      sessionId = matches[0].id;
+    }
     const row = this.db
       .prepare('SELECT id, name, mode, created_at, updated_at FROM sessions WHERE id = ?')
       .get(sessionId) as
@@ -82,7 +90,7 @@ export class SessionStore {
     if (!row) return null;
 
     const messageRows = this.db
-      .prepare('SELECT * FROM messages WHERE session_id = ? ORDER BY timestamp ASC')
+      .prepare('SELECT * FROM messages WHERE session_id = ? ORDER BY timestamp ASC, rowid ASC')
       .all(sessionId) as Array<{
       id: string;
       session_id: string;
@@ -140,6 +148,13 @@ export class SessionStore {
       );
 
     this.db.prepare('UPDATE sessions SET updated_at = ? WHERE id = ?').run(Date.now(), sessionId);
+  }
+
+  appendTurn(sessionId: string, mode: InteractionMode, messages: Message[]): void {
+    this.db.transaction(() => {
+      this.db.prepare('UPDATE sessions SET mode = ? WHERE id = ?').run(mode, sessionId);
+      for (const message of messages) this.appendMessage(sessionId, message);
+    })();
   }
 
   /** List all sessions with metadata */

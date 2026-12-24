@@ -158,7 +158,27 @@ try {
   console.log(
     'PASS: three modes, replay, cancellation, keyboard tabs, roles, clipboard and motion',
   );
-  await page.goto(`http://127.0.0.1:${server.address().port}/mrx/guide/configuration.html`);
+  const config = page.locator('#configure');
+  await config.scrollIntoViewIfNeeded();
+  for (const [name, preview, command] of [
+    ['Chat', '/activity', 'mrx chat'],
+    ['Scripts', 'mrx check --offline', 'mrx config show --json'],
+    ['Setup', 'OS store', 'mrx setup'],
+  ]) {
+    const button = config.getByRole('button', { name, exact: true });
+    await button.click();
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    assert.ok((await config.locator('.terminal-examples').innerText()).includes(preview));
+    await config.getByRole('button', { name: 'Copy terminal command' }).click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), command);
+  }
+  await config.screenshot({ path: 'artifacts/terminal.png' });
+  await config.getByRole('link', { name: /Terminal guide/ }).click();
+  await page.getByRole('heading', { name: 'Terminal guide', level: 1 }).waitFor();
+  assert.match(await page.locator('main').innerText(), /Ctrl\+K/);
+  await page.getByRole('link', { name: 'Configuration', exact: true }).click();
+  assert.match(await page.locator('main').innerText(), /Linux Secret Service/);
+  console.log('PASS: terminal walkthrough, copy commands and setup guides');
   await page.getByRole('heading', { name: /Configuration/, level: 1 }).waitFor();
   await page.getByRole('link', { name: 'Interaction modes', exact: true }).click();
   assert.match(page.url(), /\/mrx\/guide\/modes.html$/);
@@ -241,7 +261,12 @@ try {
     await page.getByText('COMPLETE', { exact: true }).waitFor({ timeout: 8000 });
     await page.getByRole('tab', { name: /Manual routing/ }).click();
     await page.getByRole('button', { name: /@executor/ }).click();
+    await page.locator('[data-terminal-view="scripts"]').click();
+    assert.ok(
+      await page.locator('#preview-scripts pre').evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
     if (width === 390) {
+      await page.locator('.config-code').screenshot({ path: 'artifacts/terminal-mobile.png' });
       for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 700) {
         await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y);
         await page.waitForTimeout(100);

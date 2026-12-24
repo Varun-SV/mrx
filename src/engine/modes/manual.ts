@@ -81,6 +81,7 @@ export async function manualRoute(
   history: Message[],
   config: MrxConfig,
   onStream?: (chunk: StreamChunk) => void,
+  abortSignal?: AbortSignal,
 ): Promise<OrchestrationResult> {
   const { role, content, warning } = parseManualPrefix(userMessage);
 
@@ -91,6 +92,12 @@ export async function manualRoute(
   const effectiveRole: Role = role ?? 'executor';
   const modelConfig = resolveModelForRole(effectiveRole, config);
 
+  onStream?.({
+    type: 'activity',
+    role: effectiveRole,
+    model: modelConfig.model,
+    content: 'Writing the answer',
+  });
   const messages: CoreMessage[] = [
     ...history.map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content })),
     { role: 'user', content },
@@ -100,6 +107,7 @@ export async function manualRoute(
   try {
     if (config.display.stream) {
       finalResponse = await stream({
+        abortSignal,
         modelConfig,
         messages,
         system: DEFAULT_SYSTEM,
@@ -113,7 +121,7 @@ export async function manualRoute(
         onFinish: () => onStream?.({ type: 'done', content: '' }),
       });
     } else {
-      const result = await generate({ modelConfig, messages, system: DEFAULT_SYSTEM });
+      const result = await generate({ abortSignal, modelConfig, messages, system: DEFAULT_SYSTEM });
       finalResponse = result.text;
     }
   } catch (error: unknown) {

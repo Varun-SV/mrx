@@ -1,6 +1,6 @@
 # Tool System
 
-mrx exposes three built-in tools that models can use during inference. Tools are enabled per `mrx.config.yaml`.
+Use the **Tools** section of `mrx setup` or `/config` to manage shell commands, file access and web requests. For scripts, run `mrx config set tools.shell false --project` or set `tools.file_system` and `tools.web_fetch` in the same way. Only Plan → Execute dispatches tools. Enabled actions run without per-action confirmation.
 
 ---
 
@@ -118,5 +118,5 @@ Fetch the content of a URL and return it as plain text.
 - `ERROR: <message>` on network failure
 
 ### Notes
-- Requests include a `User-Agent: mrx-cli/0.1.3` header
+- Requests include a `User-Agent: mrx-cli/<version>` header
 - Responses over 50 KB are truncated to the first 50 KB

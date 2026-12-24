@@ -6,6 +6,7 @@ dist/
 .env
 .env.*
 !.env.example
+mrx.config.yaml
 coverage/
 *.log
 .DS_Store

@@ -15,14 +15,16 @@ export async function orchestrate(
   config: MrxConfig,
   mode: InteractionMode,
   onStream?: (chunk: StreamChunk) => void,
+  signal?: AbortSignal,
 ): Promise<OrchestrationResult> {
+  signal?.throwIfAborted();
   switch (mode) {
     case 'think_then_answer':
-      return thinkThenAnswer(userMessage, history, config, onStream);
+      return thinkThenAnswer(userMessage, history, config, onStream, signal);
     case 'planner_executor':
-      return plannerExecutor(userMessage, history, config, onStream);
+      return plannerExecutor(userMessage, history, config, onStream, signal);
     case 'manual':
-      return manualRoute(userMessage, history, config, onStream);
+      return manualRoute(userMessage, history, config, onStream, signal);
     default:
       throw new Error(`Unknown interaction mode: ${mode}`);
   }

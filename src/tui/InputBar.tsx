@@ -1,131 +1,41 @@
-import React, { useState, useEffect } from 'react';
-import { Box, Text, useInput } from 'ink';
-import type { InteractionMode } from '../types/index.js';
+import React from 'react';
+import { Box, Text } from 'ink';
+import { Caret, cyan, gold, type Line } from './common.js';
 
-interface InputBarProps {
-  onSubmit: (text: string) => void;
-  onModeChange: (mode: InteractionMode) => void;
-  onToggleReasoning: () => void;
-  onNewSession?: () => void;
-  onShowSessionList?: () => void;
-  onQuit: () => void;
-  currentMode: InteractionMode;
-  isLoading: boolean;
-}
-
-const MODES: InteractionMode[] = ['planner_executor', 'think_then_answer', 'manual'];
-
-const MAX_HISTORY = 50;
-
-function nextMode(current: InteractionMode): InteractionMode {
-  const idx = MODES.indexOf(current);
-  return MODES[(idx + 1) % MODES.length];
-}
-
-const InputBar: React.FC<InputBarProps> = ({
-  onSubmit,
-  onModeChange,
-  onToggleReasoning,
-  onNewSession,
-  onShowSessionList,
-  onQuit,
-  currentMode,
-  isLoading,
-}) => {
-  const [input, setInput] = useState('');
-  const [cursor, setCursor] = useState(true);
-  const [history, setHistory] = useState<string[]>([]);
-  const [historyIdx, setHistoryIdx] = useState(-1);
-
-  useEffect(() => {
-    const interval = setInterval(() => setCursor((c) => !c), 530);
-    return () => clearInterval(interval);
-  }, []);
-
-  useInput((inputChar, key) => {
-    if (isLoading) return;
-
-    if (key.return) {
-      if (input.trim()) {
-        setHistory((prev) => {
-          const next = [input, ...prev.filter((h) => h !== input)].slice(0, MAX_HISTORY);
-          return next;
-        });
-        setHistoryIdx(-1);
-        onSubmit(input);
-        setInput('');
-      }
-      return;
-    }
-
-    if (key.upArrow) {
-      const next = Math.min(historyIdx + 1, history.length - 1);
-      if (next >= 0 && history[next] !== undefined) setInput(history[next]);
-      setHistoryIdx(next);
-      return;
-    }
-
-    if (key.downArrow) {
-      const next = historyIdx - 1;
-      if (next < 0) {
-        setInput('');
-        setHistoryIdx(-1);
-        return;
-      }
-      if (history[next] !== undefined) setInput(history[next]);
-      setHistoryIdx(next);
-      return;
-    }
-
-    if (key.ctrl && inputChar === 'm') {
-      onModeChange(nextMode(currentMode));
-      return;
-    }
-
-    if (key.ctrl && inputChar === 'r') {
-      onToggleReasoning();
-      return;
-    }
-
-    if (key.ctrl && inputChar === 'n') {
-      onNewSession?.();
-      return;
-    }
-
-    if (key.ctrl && inputChar === 'l') {
-      onShowSessionList?.();
-      return;
-    }
-
-    if (key.ctrl && inputChar === 'c') {
-      onQuit();
-      return;
-    }
-
-    if (key.backspace || key.delete) {
-      setInput((prev) => prev.slice(0, -1));
-      return;
-    }
-
-    if (!key.ctrl && !key.meta && inputChar) {
-      setInput((prev) => prev + inputChar);
-    }
-  });
-
-  const sessionHints = onNewSession ? '  [Ctrl+N] new  [Ctrl+L] sessions' : '';
-
+export default function InputBar({
+  value,
+  width,
+  rows,
+  busy,
+  activity,
+}: {
+  value: Line;
+  width: number;
+  rows: number;
+  busy: boolean;
+  activity: boolean;
+}) {
   return (
-    <Box flexDirection="column" borderStyle="single" paddingX={1}>
-      <Box>
-        <Text color="#45C8DB">{'> '}</Text>
-        <Text>{input}</Text>
-        <Text color="#45C8DB">{cursor ? '▏' : ' '}</Text>
+    <Box flexDirection="column">
+      <Box borderStyle="round" borderColor={busy ? gold : cyan} paddingX={1}>
+        <Text bold color={busy ? gold : cyan}>
+          {busy ? '· ' : '› '}
+        </Text>
+        <Caret
+          value={value}
+          rows={rows}
+          width={width - 7}
+          placeholder={busy ? 'Esc to stop generation' : 'Ask anything, or type / for commands'}
+        />
       </Box>
-      <Text dimColor>
-        {'[Enter] send  [Ctrl+M] mode  [Ctrl+R] reasoning  [Ctrl+C] quit' + sessionHints}
+      <Text wrap="truncate-end">
+        {busy ? <Text color={gold}>Esc stop</Text> : <Text color={cyan}>Ctrl+K commands</Text>}
+        <Text dimColor>
+          {width >= 44 ? '   Ctrl+R ' + (activity ? 'collapse' : 'activity') : ''}
+          {width >= 62 ? (busy ? '   PgUp scroll' : '   Ctrl+J newline') : ''}
+          {width >= 80 ? '   Ctrl+C quit' : ''}
+        </Text>
       </Text>
     </Box>
   );
-};
-
-export default InputBar;
+}

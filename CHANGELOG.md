@@ -4,7 +4,18 @@ All notable changes to mrx will be documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-24
+
+### Added
+- Guided `mrx setup`, in-chat settings and scriptable `mrx config` commands for user-wide, project and custom files.
+- Masked key entry and optional native credential storage for Windows, macOS and Linux. Environment lookup and existing inline keys remain available.
+- A searchable command palette, role activity, multiline input, scrollback, cancellation, session search and offline configuration checks.
+
+### Fixed
+- `mrx ask` honors the configured mode and session IDs can be resumed from the prefix printed by `mrx sessions`.
+- Ctrl+O opens the mode picker, avoiding Ctrl+M's collision with Enter.
+
+## Earlier changes
 
 ### Changed
 - Corrected the npm package identity from `mrx` to `mrx-ai`

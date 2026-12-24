@@ -181,9 +181,9 @@ export async function initScene({ canvas, paused: startPaused = false, lite = fa
   }
   const fill = (ctx, g) => (ctx.fillStyle = `rgb(${g * 40 + 20},0,0)`);
   const CODE = [
-    [4, '# mrx.config.yaml'],
-    [0, 'default_mode: think_then_answer'],
-    [0, 'session_memory: true'],
+    [4, '$ mrx setup'],
+    [0, '1/7   Think → Answer'],
+    [0, 'User · Settings'],
     [4, 'models:'],
     [1, '  reasoner:'],
     [1, '    provider: ollama'],
@@ -198,7 +198,7 @@ export async function initScene({ canvas, paused: startPaused = false, lite = fa
     [3, '    model: gemini-flash-1.5'],
     [4, 'tools:'],
     [0, '  file_system: true'],
-    [0, '  web_fetch: true'],
+    [0, 'Ctrl+S   Review'],
   ];
   const codePix = sampleCanvas(
     760,

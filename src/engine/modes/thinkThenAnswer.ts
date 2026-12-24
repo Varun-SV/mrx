@@ -35,6 +35,7 @@ export async function thinkThenAnswer(
   history: Message[],
   config: MrxConfig,
   onStream?: (chunk: StreamChunk) => void,
+  abortSignal?: AbortSignal,
 ): Promise<OrchestrationResult> {
   const reasonerModel = resolveModelForRole('reasoner', config);
   const executorModel = resolveModelForRole('executor', config);
@@ -44,9 +45,16 @@ export async function thinkThenAnswer(
     { role: 'user', content: userMessage },
   ];
 
+  onStream?.({
+    type: 'activity',
+    role: 'reasoner',
+    model: reasonerModel.model,
+    content: 'Analyzing the prompt',
+  });
   let rawReasoning: string;
   try {
     const result = await generate({
+      abortSignal,
       modelConfig: reasonerModel,
       messages: reasonerMessages,
       system: REASONER_SYSTEM,
@@ -60,6 +68,19 @@ export async function thinkThenAnswer(
   const reasoning = thinkingMatch?.[1]?.trim() ?? rawReasoning;
   const conclusion = rawReasoning.replace(/<thinking>[\s\S]*?<\/thinking>/, '').trim();
 
+  abortSignal?.throwIfAborted();
+  onStream?.({
+    type: 'reasoning',
+    role: 'reasoner',
+    model: reasonerModel.model,
+    content: reasoning,
+  });
+  onStream?.({
+    type: 'activity',
+    role: 'executor',
+    model: executorModel.model,
+    content: 'Writing the answer',
+  });
   const executorMessages: CoreMessage[] = [
     ...history.map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content })),
     { role: 'user', content: userMessage },
@@ -70,6 +91,7 @@ export async function thinkThenAnswer(
   try {
     if (config.display.stream && onStream) {
       finalResponse = await stream({
+        abortSignal,
         modelConfig: executorModel,
         messages: executorMessages,
         system: EXECUTOR_SYSTEM,
@@ -84,6 +106,7 @@ export async function thinkThenAnswer(
       });
     } else {
       const result = await generate({
+        abortSignal,
         modelConfig: executorModel,
         messages: executorMessages,
         system: EXECUTOR_SYSTEM,

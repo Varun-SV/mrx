@@ -275,13 +275,33 @@ runButton.addEventListener('click', () => {
 });
 
 /* ───────────── copy ───────────── */
+const terminalCommands = {
+  setup: 'mrx setup',
+  chat: 'mrx chat',
+  scripts: 'mrx config show --json',
+};
+const terminalButtons = $$('[data-terminal-view]');
+for (const button of terminalButtons) {
+  button.addEventListener('click', () => {
+    const view = button.dataset.terminalView;
+    for (const item of terminalButtons) {
+      const active = item === button;
+      item.setAttribute('aria-pressed', String(active));
+      $('#preview-' + item.dataset.terminalView).hidden = !active;
+    }
+    $('#terminal-copy').dataset.copy = terminalCommands[view];
+    $('#terminal-command').textContent = terminalCommands[view];
+    $('#terminal-copy .copy-label').textContent = 'COPY ⧉';
+  });
+}
+
 let toastTimer;
 for (const button of $$('[data-copy]'))
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       button.querySelector('.copy-label').textContent = 'COPIED ✓';
-      $('#toast').textContent = 'Install command copied.';
+      $('#toast').textContent = 'Command copied.';
     } catch {
       // Clipboard may be blocked by browser permissions or a non-secure preview.
       const range = document.createRange();
@@ -289,7 +309,7 @@ for (const button of $$('[data-copy]'))
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      $('#toast').textContent = 'Select and copy: npm install -g mrx-ai';
+      $('#toast').textContent = 'Select and copy ' + button.dataset.copy;
     }
     clearTimeout(toastTimer);
     $('#toast').classList.add('visible');

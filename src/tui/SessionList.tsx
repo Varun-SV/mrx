@@ -1,59 +1,79 @@
 import React, { useState } from 'react';
 import { Box, Text, useInput } from 'ink';
-import type { SessionMeta } from '../types/index.js';
+import {
+  Brand,
+  Caret,
+  Row,
+  cyan,
+  green,
+  editLine,
+  line,
+  move,
+  useSize,
+  visibleStart,
+} from './common.js';
 
-interface SessionListProps {
-  sessions: SessionMeta[];
-  onSelect: (session: SessionMeta) => void;
-  onCancel: () => void;
-}
-
-const SessionList: React.FC<SessionListProps> = ({ sessions, onSelect, onCancel }) => {
-  const [selectedIdx, setSelectedIdx] = useState(0);
-
-  useInput((_input, key) => {
-    if (key.upArrow) {
-      setSelectedIdx((prev) => Math.max(0, prev - 1));
-      return;
-    }
-    if (key.downArrow) {
-      setSelectedIdx((prev) => Math.min(sessions.length - 1, prev + 1));
-      return;
-    }
-    if (key.return && sessions.length > 0) {
-      onSelect(sessions[selectedIdx]);
-      return;
-    }
+export type Choice = { id: string; label: string; detail?: string };
+export default function Picker({
+  title,
+  choices,
+  onChoose,
+  initial = '',
+}: {
+  title: string;
+  choices: Choice[];
+  onChoose: (id?: string) => void;
+  initial?: string;
+}) {
+  const [query, setQuery] = useState(line(initial));
+  const [index, setIndex] = useState(0);
+  const { height, width } = useSize();
+  const matching = choices.filter((c) =>
+    (c.label + ' ' + (c.detail ?? '')).toLowerCase().includes(query.text.toLowerCase()),
+  );
+  const limit = Math.max(1, height - 8);
+  const start = visibleStart(index, matching.length, limit);
+  useInput((input, key) => {
     if (key.escape) {
-      onCancel();
+      onChoose();
       return;
+    }
+    if (key.upArrow || key.downArrow || key.tab) {
+      setIndex(move(index, key.upArrow || key.shift ? -1 : 1, matching.length));
+      return;
+    }
+    if (key.return) {
+      if (matching[index]) onChoose(matching[index].id);
+      return;
+    }
+    const next = editLine(query, input, key);
+    if (next !== query) {
+      setQuery(next);
+      setIndex(0);
     }
   });
-
   return (
-    <Box flexDirection="column" borderStyle="round" paddingX={1} paddingY={0}>
-      <Text bold color="#45C8DB">Sessions  </Text>
-      <Text dimColor>↑/↓ navigate · Enter select · Esc cancel</Text>
-      <Box flexDirection="column" marginTop={1}>
-        {sessions.length === 0 ? (
-          <Text dimColor>(no saved sessions)</Text>
-        ) : (
-          sessions.map((s, i) => (
-            <Box key={s.id}>
-              <Text color={i === selectedIdx ? '#45C8DB' : undefined} bold={i === selectedIdx}>
-                {i === selectedIdx ? '▶ ' : '  '}
-                {s.name}
-              </Text>
-              <Text dimColor>
-                {' '}
-                [{s.mode}] {s.messageCount} msgs
-              </Text>
-            </Box>
-          ))
+    <Box width={width} flexDirection="column">
+      <Brand
+        section={title}
+        detail={matching.length ? `${index + 1} / ${matching.length}` : undefined}
+      />
+      <Box flexDirection="column" borderStyle="round" borderColor={cyan} paddingX={1}>
+        <Box>
+          <Text color={cyan}>⌕ </Text>
+          <Caret value={query} placeholder="Filter…" width={width - 7} />
+        </Box>
+        <Text> </Text>
+        {matching.slice(start, start + limit).map((item, i) => (
+          <Row key={item.id} active={index === start + i} label={item.label} value={item.detail} />
+        ))}
+        {!matching.length && (
+          <Text color={green}>
+            {choices.length ? 'No matches. Try a shorter search.' : 'No saved sessions yet.'}
+          </Text>
         )}
       </Box>
+      <Text dimColor>↑↓ select Enter open Esc back</Text>
     </Box>
   );
-};
-
-export default SessionList;
+}

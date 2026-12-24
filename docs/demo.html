@@ -183,7 +183,7 @@ function ChatApp() {
 
   useEffect(() => {
     const h = (e) => {
-      if (e.ctrlKey && (e.key === 'm' || e.key === 'M')) { e.preventDefault(); cycleMode(); }
+      if (e.ctrlKey && (e.key === 'o' || e.key === 'O')) { e.preventDefault(); cycleMode(); }
       if (e.ctrlKey && (e.key === 'r' || e.key === 'R')) { e.preventDefault(); setShowReasoning((s) => !s); }
     };
     window.addEventListener('keydown', h);
@@ -242,9 +242,9 @@ function ChatApp() {
         </form>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginTop: 10, flexWrap: 'wrap' }}>
           <KeyHint keys="Enter" label="send" />
-          <span onClick={cycleMode} style={{ cursor: 'pointer' }}><KeyHint keys="Ctrl+M" label="mode" /></span>
+          <span onClick={cycleMode} style={{ cursor: 'pointer' }}><KeyHint keys="Ctrl+O" label="mode" /></span>
           <span onClick={() => setShowReasoning((s) => !s)} style={{ cursor: 'pointer' }}>
-            <KeyHint keys="Ctrl+R" label={`reasoning ${showReasoning ? 'on' : 'off'}`} />
+            <KeyHint keys="Ctrl+R" label={`activity ${showReasoning ? 'on' : 'off'}`} />
           </span>
           <span style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
             <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-ghost)' }}>mode</span>

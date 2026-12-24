@@ -11,6 +11,7 @@ export interface ModelConfig {
   model: string;
   baseUrl?: string; // for ollama/lmstudio custom endpoints
   apiKey?: string; // overrides env var if set
+  keychainId?: string; // reference only, resolved by the OS credential store
   temperature?: number; // 0.0–2.0, default 0.7
   maxTokens?: number; // default 4096
 }
@@ -85,7 +86,7 @@ export interface OrchestrationResult {
 }
 
 export interface StreamChunk {
-  type: 'reasoning' | 'response' | 'tool_call' | 'tool_result' | 'done';
+  type: 'activity' | 'reasoning' | 'response' | 'tool_call' | 'tool_result' | 'done';
   content: string;
   role?: Role;
   model?: string;
