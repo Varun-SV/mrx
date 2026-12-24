@@ -9,10 +9,12 @@ from evicortex.mcp import MCPServer
 def main() -> None:
     with EviCortex.open(":memory:") as memory:
         def record(project, city, date, source, supersedes=None, valid_from=None):
+            # A date that differs from the record's own must be readable in the source.
+            effective = f", effective {valid_from}" if valid_from else ""
             return memory.remember(
                 namespace=project,
                 source=source,
-                content=f"The Lumen launch city is {city}.",
+                content=f"The Lumen launch city is {city}{effective}.",
                 occurred_at=date,
                 recorded_at=date,
                 claims=[

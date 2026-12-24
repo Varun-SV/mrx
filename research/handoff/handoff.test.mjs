@@ -80,6 +80,8 @@ test('a correction recorded in April can answer February even with separate prom
       ['2025-04-01', 'Oslo', 'brief/v2'],
     ],
   );
+  // The quote must state the date that makes April's record apply to February.
+  assert.equal(timeline[1].quote, 'The Lumen launch city is Oslo, effective 2025-01-15.');
 });
 
 test('rejects wrong dates, misreported sizes and over-budget capsules', () => {
