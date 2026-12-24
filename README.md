@@ -21,7 +21,9 @@ from a source checkout after setting up the local models.
 
 The [route lab](research/routes/README.md) tests a GPT-2 to Llama transfer on maps.
 The [first experiment](research/latent/README.md) transfers a digit for JSON or XML output.
-All three experiments run separately from the standard MRX modes.
+The [evidence handoff lab](research/handoff/README.md) asks MRX to cite a changing fact
+using Cascade AI's scheduler and EviCortex's dated memory. The scripted run needs no model weights.
+These experiments run separately from the standard MRX CLI.
 
 ## Why mrx?
 

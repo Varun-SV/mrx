@@ -19,6 +19,8 @@
     "latent": "python -m research.latent",
     "routes": "python -m research.routes",
     "documents": "python -m research.documents",
+    "handoff": "node --import tsx research/handoff/run.mjs",
+    "test:handoff": "node --import tsx --test research/handoff/handoff.test.mjs",
     "start": "node dist/cli/index.js",
     "test": "npm run test:unit && npm run test:terminal && npm run test:release",
     "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
